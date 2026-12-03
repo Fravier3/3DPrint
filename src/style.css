@@ -247,3 +247,31 @@ body:has(#update:not([hidden])) #notice { bottom: max(75px, calc(env(safe-area-i
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.card { display: flex; flex-direction: column; }
+.card-actions { margin-top: auto; padding: 0 14px 14px; }
+.card-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 8px;
+  border: 1px solid #c2d4c5;
+  border-radius: 10px;
+  background: #f2f7f3;
+  color: #254434;
+  font-size: .875rem;
+  font-weight: 730;
+  text-align: center;
+  line-height: 1.18;
+}
+.card-download:hover { background: #deefe0; }
+.card-download:disabled { opacity: .65; cursor: wait; }
+.download-box { margin: 15px 0; padding: 14px; border: 1px solid #ccdcd0; border-radius: 14px; background: #edf4ef; }
+.download-box h3 { margin: 0 0 4px; font-size: 1.06rem; }
+.download-box .download-hint { margin: 0; font-size: .94rem; }
+.download-box .dialog-links { margin-top: 10px; }
+.download-box .handy-hint { margin-top: 8px; }
+.author-link { display: inline-flex; align-items: center; min-height: 44px; color: #254434; text-decoration: underline; }
+@media (max-width: 550px) { .card-actions { padding: 0 10px 10px; } }

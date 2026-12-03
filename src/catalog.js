@@ -28,6 +28,9 @@ const sources = new Map([
 ]);
 
 const modelHosts = ['raw.githubusercontent.com'];
+const sourceHosts = [...sources.keys()];
+const downloadHosts = [...sourceHosts, ...modelHosts, 'gridfinity.perplexinglabs.com'];
+const printableFile = /\.(stl|3mf)$/i;
 const photoHosts = [
   ...modelHosts,
   'media.printables.com',
@@ -48,6 +51,44 @@ function httpsHost(value, hosts) {
 
 const named = (value, length) => typeof value === 'string' ? value.trim().slice(0, length) : '';
 
+function cleanDownload(value) {
+  if (!value || !['STL', '3MF', 'STL/3MF'].includes(value.format)) return null;
+  const href = httpsHost(value.url, downloadHosts);
+  if (!href) return null;
+  const { hostname, pathname } = new URL(href);
+  const platform = sources.get(hostname) || 'GitHub';
+  switch (value.method) {
+    case 'file': {
+      const extension = pathname.match(printableFile)?.[1];
+      if (!modelHosts.includes(hostname) || extension?.toUpperCase() !== value.format) return null;
+      break;
+    }
+    case 'archive':
+      if (hostname !== 'github.com' || !/^\/[^/]+\/[^/]+\/(?:archive\/refs\/(?:heads|tags)\/.+|releases\/download\/[^/]+\/[^/]+)\.zip$/i.test(pathname)) return null;
+      break;
+    case 'files':
+      if (!isFilesPage(platform, pathname)) return null;
+      break;
+    case 'generator':
+      if (hostname !== 'gridfinity.perplexinglabs.com' || !/^\/pr\/gridfinity-rebuilt\/\d+\/\d+\/?$/.test(pathname) || value.format !== 'STL') return null;
+      break;
+    default:
+      return null;
+  }
+  return { method: value.method, format: value.format, url: href, platform };
+}
+
+function isFilesPage(platform, path) {
+  switch (platform) {
+    case 'Printables': return /^\/model\/\d+(?:-[^/]+)?\/files\/?$/.test(path);
+    case 'Thingiverse': return /^\/thing:\d+\/files\/?$/.test(path);
+    case 'MakerWorld': return /^\/(?:[a-z]{2}\/)?models\/\d+(?:-[^/]+)?\/?$/.test(path);
+    case 'Makeronline': return /^\/en\/model\/[^/]+\/\d+\.html$/.test(path);
+    case 'GitHub': return /^\/[^/]+\/[^/]+\/releases\/tag\/.+/.test(path);
+    default: return false;
+  }
+}
+
 export function cleanCatalog(raw) {
   if (!Array.isArray(raw)) return [];
   const seen = new Set();
@@ -55,17 +96,19 @@ export function cleanCatalog(raw) {
     if (!row || typeof row !== 'object') return [];
     const id = named(row.id, 90);
     const name = named(row.name, 110);
-    const source = httpsHost(row.source, [...sources.keys()]);
+    const source = httpsHost(row.source, sourceHosts);
     if (!/^[a-z0-9-]+$/.test(id) || !name || !source || seen.has(id)) return [];
 
+    const download = cleanDownload(row.download);
+    if (!download) return [];
     const platform = sources.get(new URL(source).hostname);
-    const model = httpsHost(row.model, modelHosts);
-    const extension = model ? new URL(model).pathname.match(/\.(stl|3mf)$/i)?.[1] : '';
+    const model = httpsHost(row.model, modelHosts) || (download.method === 'file' ? download.url : '');
+    const extension = model ? new URL(model).pathname.match(printableFile)?.[1] : '';
     const kind = extension?.toUpperCase() || '';
     const notes = Array.isArray(row.notes) ? row.notes.slice(0, 5).map(note => named(note, 185)).filter(Boolean) : [];
     seen.add(id);
     return [{
-      id, name, source, platform, kind, model: kind ? model : '',
+      id, name, source, platform, download, kind, model: kind ? model : '',
       category: categories.includes(row.category) ? row.category : 'Utilidad',
       maker: platform === 'MakerWorld',
       photo: httpsHost(row.photo, photoHosts),
@@ -87,7 +130,7 @@ export function filterRows(rows, tab, query, favorites, now = Date.now()) {
     if (tab === 'Favoritos' && !favorites.has(row.id)) return false;
     if (tab === 'Novedades' && !(Date.parse(row.published) >= today - 14 * 86400000 && Date.parse(row.published) <= today)) return false;
     if (categories.includes(tab) && row.category !== tab) return false;
-    const text = normalize([row.name, row.creator, row.category, row.summary, row.kind, row.platform, ...row.notes].join(' '));
+    const text = normalize([row.name, row.creator, row.category, row.summary, row.download.format, row.platform, ...row.notes].join(' '));
     return terms.every(term => text.includes(term));
   });
 }

@@ -44,23 +44,67 @@ function card(row){
  const art=artwork(row);
  art.append(el('span','badge',row.category));
  const copy=el('span','card-copy');
- copy.append(el('span','meta',row.platform+(row.kind?' · '+row.kind:'')),el('strong',null,row.name),el('span','desc',row.summary));
+ copy.append(el('span','meta',row.platform+' · '+row.download.format),el('strong',null,row.name),el('span','desc',row.summary));
  open.append(art,copy);open.onclick=()=>{clicked=open;openDetail(row)};
  const save=el('button','save',favs.has(row.id)?'♥':'♡');save.type='button';save.setAttribute('aria-pressed',String(favs.has(row.id)));save.setAttribute('aria-label','Favorito: '+row.name);
  save.onclick=()=>{if(favs.has(row.id))favs.delete(row.id);else favs.add(row.id);if(!writeFavorites(storage,favs))showNotice('Tu navegador no pudo guardar los favoritos.');save.textContent=favs.has(row.id)?'♥':'♡';save.setAttribute('aria-pressed',String(favs.has(row.id)));if(tab==='Favoritos'){render();filters.lastElementChild?.focus()}};
- article.append(open,save);return article;
+ const footer = el('div', 'card-actions');
+ footer.append(downloadAction(row, 'card-download'));
+ article.append(open, save, footer);
+ return article;
 }
 function render(){const result=filterRows(items,tab,search.value,favs); status.textContent=loading?'Cargando diseños…':result.length+' '+(result.length===1?'diseño':'diseños');if(!loading&&!result.length){grid.replaceChildren(el('p','empty',tab==='Favoritos'?'Todavía no hay favoritos. Toca el corazón de un diseño para guardarlo.':'No hay diseños que coincidan con esta búsqueda.'));return}grid.replaceChildren(...result.map(card))}
 function link(name,url,cls='ghost'){const a=el('a',cls,name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-async function downloadModel(row){
- try{
-  const res=await fetch(row.model,{signal:AbortSignal.timeout(20000)});
-  if(!res.ok)throw Error();
-  const reader=res.body.getReader(), chunks=[];let size=0;
-  for(;;){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>30*1024*1024){await reader.cancel();throw Error()}chunks.push(value)}
-  const url=URL.createObjectURL(new Blob(chunks,{type:'application/octet-stream'})),a=el('a');a.href=url;a.download=decodeURIComponent(new URL(row.model).pathname.split('/').pop());document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+function downloadAction(row, className) {
+ const { method, format, url, platform } = row.download;
+ const formats = format.replace('/', ' o ');
+ if (method === 'generator') return link('Generar y descargar STL', url, className);
+ if (method === 'archive') return link('Descargar ZIP con ' + formats, url, className);
+ if (method === 'files') {
+  const anchor = link('Descargar ' + formats, url, className);
+  anchor.title = 'Elegir los archivos en ' + platform;
+  return anchor;
+ }
+ const button = el('button', className, 'Descargar ' + format);
+ button.type = 'button';
+ button.onclick = async () => {
+  button.disabled = true;
+  try { await downloadModel(url); } finally { button.disabled = false; }
+ };
+ return button;
+}
+
+async function downloadModel(fileUrl) {
+ try {
+  const response = await fetch(fileUrl, { signal: AbortSignal.timeout(20000) });
+  if (!response.ok || !response.body || response.headers.get('Content-Type')?.includes('text/html')) throw new Error();
+  const reader = response.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+   const { value, done } = await reader.read();
+   if (done) break;
+   size += value.length;
+   if (size > 30 * 1024 * 1024) {
+    await reader.cancel();
+    throw new Error();
+   }
+   chunks.push(value);
+  }
+  if (!size) throw new Error();
+
+  const url = URL.createObjectURL(new Blob(chunks, { type: 'application/octet-stream' }));
+  const anchor = el('a');
+  anchor.href = url;
+  anchor.download = decodeURIComponent(new URL(fileUrl).pathname.split('/').pop());
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
   showNotice('Descarga iniciada. Abre el archivo en Bambu Studio.');
- }catch{showNotice('No pudimos descargar el archivo. Abre la ficha original para descargarlo.')}
+ } catch {
+  showNotice('La descarga directa falló. Abre la ficha del autor para obtener el archivo.');
+ }
 }
 function closePreview(){preview?.abort();preview=null;dispose?.();dispose=null}
 function openDetail(row){
@@ -70,19 +114,37 @@ function openDetail(row){
  const close=el('button','close','×');close.type='button';close.setAttribute('aria-label','Cerrar diseño');close.onclick=()=>dialog.close();top.append(topCopy,close);
  const summary=el('p',null,row.summary+(row.creator?' Autor: '+row.creator+'.':''));
  const facts=el('ul');for(const n of row.notes)facts.append(el('li',null,n));
- facts.append(el('li',null,'Confirma las dimensiones, el filamento y el perfil P2S antes de imprimir. No se verificó una impresión física.'));
- const actions=el('div','dialog-links');
- if(row.maker)actions.append(link('Abrir en MakerWorld',row.source,'primary'));
- else {
-  if(row.model){const download=el('button','primary','Descargar '+row.kind);download.type='button';download.onclick=async()=>{download.disabled=true;try{await downloadModel(row)}finally{download.disabled=false}};actions.append(download)}
-  actions.append(link('Ver archivos en '+row.platform,row.source,row.model?'ghost':'primary'));
+ const downloadBox = el('section', 'download-box');
+ const downloadTitle = el('h3', null, 'Descargar para Bambu Studio');
+ const { method, platform } = row.download;
+ const instructions = {
+  file: 'Abre el archivo en Bambu Studio, selecciona la P2S y lamina el modelo.',
+  archive: 'Descomprime el ZIP e importa las piezas en Bambu Studio con el perfil P2S.',
+  files: 'Elige los archivos en ' + platform + ' e impórtalos en Bambu Studio con el perfil P2S. Descomprime el ZIP si el autor agrupa las piezas.',
+  generator: 'Elige el tamaño de la bandeja, genera el STL e impórtalo en Bambu Studio con el perfil P2S.',
+ };
+ downloadBox.append(downloadTitle, el('p', 'download-hint', instructions[method]));
+ const actions = el('div','dialog-links');
+ actions.append(downloadAction(row, 'primary'));
+ downloadBox.append(actions);
+
+ const original = link('Ficha del autor', row.source);
+ original.className = 'author-link';
+ if (row.maker) {
+  actions.append(link('Abrir MakerWorld para Handy', row.source, 'ghost'));
+  downloadBox.append(el('p', 'download-hint handy-hint', 'En Bambu Handy, elige un perfil para tu P2S si el diseñador ofrece uno.'));
  }
  const viewer=el('div','viewer'),tip=el('p','view-tip',row.kind==='STL'?'Arrastra para girar la pieza y pellizca para acercar.':row.photo?row.photoKind+' · '+row.platform:'Consulta las fotos y archivos en la ficha original.');
  if(row.kind==='STL'){
   const load=el('button','primary','Cargar vista 3D');load.type='button';if(row.photo){const cover=el('img');cover.referrerPolicy='no-referrer';cover.alt='';cover.onerror=()=>cover.remove();cover.src=row.photo;viewer.append(cover)}viewer.append(load);
   load.onclick=async()=>{const request=new AbortController();preview=request;const timeout=AbortSignal.any([request.signal,AbortSignal.timeout(15000)]);viewer.textContent='Cargando vista 3D…';try{const {mountPreview}=await import('./preview.js');if(request.signal.aborted)return;const end=await mountPreview(viewer,row,timeout);if(request.signal.aborted)end();else dispose=end}catch{if(!request.signal.aborted){viewer.textContent='No se pudo mostrar esta pieza. Puedes descargar el archivo o abrir el proyecto original.'}}};
  }else if(row.photo){const photo=el('img');photo.src=row.photo;photo.alt=row.photoKind+' de '+row.name;photo.referrerPolicy='no-referrer';photo.onerror=()=>{viewer.textContent='La vista no está disponible; consulta el proyecto original.'};viewer.append(photo)}else viewer.textContent=row.maker?'Busca un perfil para P2S en MakerWorld.':'Este diseño no tiene una vista 3D directa.';
- detail.replaceChildren(top,summary);if(row.kind==='STL'||row.photo)detail.append(viewer,tip);detail.append(facts,actions);dialog.showModal();close.focus();
+ detail.replaceChildren(top, summary, downloadBox);
+ if (row.kind === 'STL' || row.photo) detail.append(viewer, tip);
+ if (facts.childElementCount) detail.append(facts);
+ if (!row.maker) detail.append(original);
+ dialog.showModal();
+ close.focus();
 }
 dialog.addEventListener('close',()=>{closePreview();clicked?.focus()});
 dialog.onclick=e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}};

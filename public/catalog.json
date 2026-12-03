@@ -10,7 +10,12 @@
     "photo": "https://makerworld.bblmw.com/makerworld/model/USfc798616b17b98/design/2024-01-05_ea6e4cfb2c08a8.png",
     "notes": [
       "Revisa las variantes y el perfil disponible para tu impresora en MakerWorld."
-    ]
+    ],
+    "download": {
+      "method": "files",
+      "format": "STL/3MF",
+      "url": "https://makerworld.com/en/models/55289"
+    }
   },
   {
     "id": "rugged-box",
@@ -23,7 +28,12 @@
     "notes": [
       "La ficha incluye variantes y archivos paramétricos para ajustar el tamaño."
     ],
-    "photo": "https://media.printables.com/media/prints/258431/images/2362183_fd1aff76-7db1-4c13-9908-66b64e2ff041/rugged-box-parametric-01.png"
+    "photo": "https://media.printables.com/media/prints/258431/images/2362183_fd1aff76-7db1-4c13-9908-66b64e2ff041/rugged-box-parametric-01.png",
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://www.printables.com/model/258431-rugged-box-parametric/files"
+    }
   },
   {
     "id": "dummy-13",
@@ -37,7 +47,12 @@
     "notes": [
       "Imprime las piezas por separado y sigue la guía de ensamblaje."
     ],
-    "photo": "https://media.printables.com/media/prints/981111/images/7608415_5e574d64-9213-459b-9de4-6aa2f00f1884_d36b0ddc-c7d9-4446-9cae-7d8fdd970e08/rainbow-text.jpg"
+    "photo": "https://media.printables.com/media/prints/981111/images/7608415_5e574d64-9213-459b-9de4-6aa2f00f1884_d36b0ddc-c7d9-4446-9cae-7d8fdd970e08/rainbow-text.jpg",
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://www.printables.com/model/981111-dummy-13-version-10/files"
+    }
   },
   {
     "id": "flexi-rex",
@@ -50,7 +65,12 @@
     "photo": "https://cdn.thingiverse.com/assets/16/38/94/16/26/rex-imp1.jpg",
     "photoKind": "Foto publicada",
     "model": "https://raw.githubusercontent.com/DrLex0/print3d-FlexiRex/master/Flexi-Rex-improved.stl",
-    "license": "CC BY-SA 4.0"
+    "license": "CC BY-SA 4.0",
+    "download": {
+      "method": "file",
+      "format": "STL",
+      "url": "https://raw.githubusercontent.com/DrLex0/print3d-FlexiRex/master/Flexi-Rex-improved.stl"
+    }
   },
   {
     "id": "quick-release-phone-stand",
@@ -64,7 +84,12 @@
     "published": "2026-12-02",
     "notes": [
       "Comprueba el ancho del teléfono con su funda y revisa las piezas de montaje."
-    ]
+    ],
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://www.thingiverse.com/thing:3681512/files"
+    }
   },
   {
     "id": "gridfinity",
@@ -77,7 +102,12 @@
     "photo": "https://raw.githubusercontent.com/kennetek/gridfinity-rebuilt-openscad/main/docs/images/slicer_bin.png",
     "notes": [
       "Puedes usar los archivos OpenSCAD para generar bandejas a la medida."
-    ]
+    ],
+    "download": {
+      "method": "generator",
+      "format": "STL",
+      "url": "https://gridfinity.perplexinglabs.com/pr/gridfinity-rebuilt/0/0"
+    }
   },
   {
     "id": "honeycomb-wall",
@@ -87,7 +117,12 @@
     "summary": "Panel modular en forma de panal para colgar herramientas y combinar accesorios en el taller.",
     "creator": "RostaP",
     "published": "2026-12-02",
-    "photo": "https://media.printables.com/media/prints/152592/images/1442410_b64ad22a-1849-42fe-b6ad-f3227f4bb652/resize_img_5848.jpg"
+    "photo": "https://media.printables.com/media/prints/152592/images/1442410_b64ad22a-1849-42fe-b6ad-f3227f4bb652/resize_img_5848.jpg",
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://www.printables.com/model/152592-honeycomb-storage-wall/files"
+    }
   },
   {
     "id": "mini-octopus",
@@ -97,7 +132,12 @@
     "summary": "Pulpo pequeño con tentáculos articulados para regalar o probar una pieza móvil.",
     "creator": "McGybeer",
     "published": "2026-12-02",
-    "photo": "https://media.printables.com/media/prints/178035/images/1667589_5eb7891e-0a97-41fd-a9bb-7cc6b828a244/79ce327ccf19c444d662164138038e4b_display_large_17.jpg"
+    "photo": "https://media.printables.com/media/prints/178035/images/1667589_5eb7891e-0a97-41fd-a9bb-7cc6b828a244/79ce327ccf19c444d662164138038e4b_display_large_17.jpg",
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://www.printables.com/model/178035-cute-mini-octopus/files"
+    }
   },
   {
     "id": "lucky-13",
@@ -110,7 +150,12 @@
     "notes": [
       "Consulta la lista de piezas y las instrucciones del autor antes de imprimir."
     ],
-    "photo": "https://media.printables.com/media/prints/148367/images/1395959_27136944-1d13-4161-b560-6469b7a9eb61/05.jpg"
+    "photo": "https://media.printables.com/media/prints/148367/images/1395959_27136944-1d13-4161-b560-6469b7a9eb61/05.jpg",
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://www.printables.com/model/148367-lucky-13-printable-jointed-figure/files"
+    }
   },
   {
     "id": "usb-honeycomb-holder",
@@ -123,7 +168,12 @@
     "notes": [
       "Diseñado como accesorio para Honeycomb Storage Wall."
     ],
-    "photo": "https://media.printables.com/media/prints/494859/images/4031337_ff006e4c-c641-4a78-a4c3-5c1420bb061c/photo_2023-05-31_10-53-24.jpg"
+    "photo": "https://media.printables.com/media/prints/494859/images/4031337_ff006e4c-c641-4a78-a4c3-5c1420bb061c/photo_2023-05-31_10-53-24.jpg",
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://www.printables.com/model/494859-honeycomb-wall-usb-cable-holder/files"
+    }
   },
   {
     "id": "desk-cable-clip",
@@ -136,7 +186,12 @@
     "notes": [
       "Mide el diámetro de tus cables y consulta el adhesivo recomendado en la ficha."
     ],
-    "photo": "https://media.printables.com/media/prints/f26540cb-30aa-4b0e-b3fc-455f9d89523a/images/14612414_2c31af7e-d097-4821-9841-60dc93efe222_9b7def8f-5745-4e7a-95f6-bfd94dad788a/01-hero.png"
+    "photo": "https://media.printables.com/media/prints/f26540cb-30aa-4b0e-b3fc-455f9d89523a/images/14612414_2c31af7e-d097-4821-9841-60dc93efe222_9b7def8f-5745-4e7a-95f6-bfd94dad788a/01-hero.png",
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://www.printables.com/model/1928868-desk-edge-cable-clip-set-6-sizes-adhesive/files"
+    }
   },
   {
     "id": "self-watering-planter",
@@ -149,7 +204,12 @@
     "notes": [
       "Comprueba que el depósito retenga el agua antes de usarlo dentro de casa."
     ],
-    "photo": "https://media.printables.com/media/prints/d1320266-97f7-418e-9aaf-164c541ed854/images/11742032_1e86cd73-ccf2-4cbb-9d1d-7145d50ace67_b2fc2155-4cf2-4c26-9407-22513da52828/image_2026-01-15_221721616.png"
+    "photo": "https://media.printables.com/media/prints/d1320266-97f7-418e-9aaf-164c541ed854/images/11742032_1e86cd73-ccf2-4cbb-9d1d-7145d50ace67_b2fc2155-4cf2-4c26-9407-22513da52828/image_2026-01-15_221721616.png",
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://www.printables.com/model/1557962-self-watering-planter-pot/files"
+    }
   },
   {
     "id": "bag-clip",
@@ -161,7 +221,12 @@
     "published": "2026-12-02",
     "notes": [
       "La medida se configura en MakerWorld."
-    ]
+    ],
+    "download": {
+      "method": "files",
+      "format": "STL/3MF",
+      "url": "https://makerworld.com/en/models/3392583"
+    }
   },
   {
     "id": "transformable-robot",
@@ -171,7 +236,12 @@
     "summary": "Figura transformable que pasa de camión a robot con articulaciones que se imprimen juntas.",
     "creator": "mocodroid",
     "published": "2026-12-02",
-    "photo": "https://makerworld.bblmw.com/makerworld/model/USa5fe685ad8de68/design/2023-09-26_s93f7e86nrk9.jpg"
+    "photo": "https://makerworld.bblmw.com/makerworld/model/USa5fe685ad8de68/design/2023-09-26_s93f7e86nrk9.jpg",
+    "download": {
+      "method": "files",
+      "format": "STL/3MF",
+      "url": "https://makerworld.com/en/models/21960"
+    }
   },
   {
     "id": "capybara-flexi",
@@ -181,7 +251,16 @@
     "summary": "Capibara miniatura que se imprime con las articulaciones en su lugar.",
     "creator": "",
     "published": "2026-12-02",
-    "photo": "https://cdn-acop.makeronline.com/asop/2026-07/21/png/178459930333713100-6a5ed307524f_thumbnail.png"
+    "photo": "https://cdn-acop.makeronline.com/asop/2026-07/21/png/178459930333713100-6a5ed307524f_thumbnail.png",
+    "notes": [
+      "En Makeronline, toca Download para obtener el archivo Capybara Mini.3mf.",
+      "Si el proyecto usa otra impresora, importa solo la geometría en Bambu Studio y selecciona P2S."
+    ],
+    "download": {
+      "method": "files",
+      "format": "3MF",
+      "url": "https://www.makeronline.com/en/model/Capybara%20Cute%20Print%20In%20Place%20Mini/313713.html"
+    }
   },
   {
     "id": "benchy",
@@ -192,7 +271,12 @@
     "creator": "Creative Tools",
     "published": "2026-12-02",
     "model": "https://raw.githubusercontent.com/CreativeTools/3DBenchy/master/Single-part/3DBenchy.stl",
-    "photo": "https://cdn.thingiverse.com/assets/ee/dc/9a/fb/74/1_3D-printed_3DBenchy_by_Creative-Tools.com.JPG"
+    "photo": "https://cdn.thingiverse.com/assets/ee/dc/9a/fb/74/1_3D-printed_3DBenchy_by_Creative-Tools.com.JPG",
+    "download": {
+      "method": "file",
+      "format": "STL",
+      "url": "https://raw.githubusercontent.com/CreativeTools/3DBenchy/master/Single-part/3DBenchy.stl"
+    }
   },
   {
     "id": "gearfinity",
@@ -208,7 +292,12 @@
     "notes": [
       "La vista 3D muestra el brazo de una manivela.",
       "Consulta la lista de piezas del módulo que quieras montar."
-    ]
+    ],
+    "download": {
+      "method": "files",
+      "format": "STL/3MF",
+      "url": "https://github.com/gearfinity/gearfinity/releases/tag/bundles-v1"
+    }
   },
   {
     "id": "iris",
@@ -222,8 +311,14 @@
     "published": "2026-12-03",
     "notes": [
       "La vista 3D muestra la carcasa frontal.",
-      "Proyecto avanzado. Requiere electrónica, montaje y piezas adicionales."
-    ]
+      "Proyecto avanzado. Requiere electrónica, montaje y piezas adicionales.",
+      "En el ZIP, las piezas imprimibles están en cad/out/parts."
+    ],
+    "download": {
+      "method": "archive",
+      "format": "STL",
+      "url": "https://github.com/HeyPCB/iris/archive/refs/heads/main.zip"
+    }
   },
   {
     "id": "gearclock",
@@ -237,8 +332,14 @@
     "published": "2026-12-03",
     "notes": [
       "La vista 3D muestra un engranaje, no el reloj completo.",
-      "Revisa materiales y componentes adicionales antes de empezar."
-    ]
+      "Revisa materiales y componentes adicionales antes de empezar.",
+      "En el ZIP, busca las piezas STL y las instrucciones dentro de fabricate."
+    ],
+    "download": {
+      "method": "archive",
+      "format": "STL",
+      "url": "https://github.com/wyolum/GearClock/archive/refs/heads/master.zip"
+    }
   },
   {
     "id": "printed-clocks",
@@ -252,8 +353,13 @@
     "license": "CERN-OHL-S-2.0",
     "published": "2026-12-03",
     "notes": [
-      "Modelos y archivos disponibles desde la documentación del autor.",
+      "La descarga abre los archivos STL de la versión W32.1 del autor.",
       "Algunos diseños requieren rodamientos, tornillería o pesas."
-    ]
+    ],
+    "download": {
+      "method": "files",
+      "format": "STL",
+      "url": "https://github.com/MrBunsy/3DPrintedClocks/releases/tag/W32.1_with_key"
+    }
   }
 ]
