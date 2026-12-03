@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f3">
+<meta name="description" content="Descubre proyectos de impresión 3D con archivos originales, visor interactivo y novedades semanales.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="%BASE_URL%manifest.webmanifest">
+<link rel="icon" href="%BASE_URL%brand.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="%BASE_URL%icon-180.png">
+<title>3DPrint · Ideas que toman forma</title>
+</head>
+<body>
+<header><div class="bar shell"><a class="brand" href="./"><img src="%BASE_URL%brand.svg" alt="" width="40" height="40"><span>3DPrint<small>ESTUDIO DE IMPRESIÓN</small></span></a><button class="ghost" id="install" type="button">Instalar app</button></div></header>
+<main class="shell">
+<section class="hero" aria-labelledby="intro"><div class="pitch"><p class="eyebrow"><span></span> CATÁLOGO INDEPENDIENTE</p><h1 id="intro">Ideas que<br>toman <em>forma.</em></h1><p>Descubre diseños poco comunes, explóralos en 3D y llévalos a tu impresora.</p><a class="primary" href="#explorar">Explorar diseños <span aria-hidden="true">↘</span></a></div><img class="hero-art" src="%BASE_URL%sculpture.svg" alt="" width="540" height="360"></section>
+<section id="explorar" class="explore" aria-labelledby="title">
+<div class="section-top"><div><p class="eyebrow label">LA COLECCIÓN</p><h2 id="title">Encuentra tu próxima impresión</h2></div><span class="printer">◈ P2S · 256 mm por eje</span></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Busca por nombre, autor o tema…" aria-label="Buscar diseños"></label>
+<nav class="filters" id="filters" aria-label="Filtrar diseños"></nav>
+<p id="status" class="status" role="status"></p><div id="grid" class="grid"></div>
+</section>
+</main>
+<footer class="shell"><strong>3DPrint</strong><span>Los archivos pertenecen a sus creadores. Verifica el material y el perfil antes de imprimir.</span><span id="version">v1.0.0</span></footer>
+<dialog id="detail" aria-labelledby="dialog-title"><div class="dialog-inner" id="detail-body"></div></dialog>
+<div id="notice" role="status" hidden></div>
+<button id="update" type="button" class="primary update" hidden>Actualizar 3DPrint</button>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
