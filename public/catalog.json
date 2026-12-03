@@ -1,5 +1,99 @@
 [
   {
+    "id": "hex-surface-vase",
+    "name": "Florero de facetas",
+    "category": "Decoración",
+    "summary": "Las caras hexagonales cambian de relieve alrededor de la pieza. El archivo incluye la primera variante del florero.",
+    "creator": "DrLex",
+    "source": "https://github.com/DrLex0/print3d-hex-surface-vase",
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3d-hex-surface-vase/e81b8f9ae6a8df7536a32fbc5ca910e5daed43b6/images/photo1.jpg",
+    "photoKind": "Foto publicada",
+    "published": "2026-12-03",
+    "notes": [],
+    "download": {
+      "method": "file",
+      "url": "https://raw.githubusercontent.com/DrLex0/print3d-hex-surface-vase/e81b8f9ae6a8df7536a32fbc5ca910e5daed43b6/HexSurfaceVase1.stl",
+      "format": "STL"
+    }
+  },
+  {
+    "id": "planetary-gear-coaster",
+    "name": "Posavasos planetario",
+    "category": "Mecánica",
+    "summary": "Dos discos giran sobre cuatro engranajes. El ZIP incluye una variante con ventanas para ver el mecanismo.",
+    "creator": "DrLex",
+    "source": "https://github.com/DrLex0/print3d-planetary-gear-coaster",
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3d-planetary-gear-coaster/b73dfdbb15ab08ee157e8ccfec0642a8c525c28c/images/photo1.jpg",
+    "photoKind": "Foto publicada",
+    "published": "2026-12-03",
+    "notes": [
+      "Imprime cuatro copias del engranaje pequeño y una de cada pieza restante."
+    ],
+    "download": {
+      "method": "bundle",
+      "files": [
+        "https://raw.githubusercontent.com/DrLex0/print3d-planetary-gear-coaster/b73dfdbb15ab08ee157e8ccfec0642a8c525c28c/Planetary_Gear_Coaster-carrier2.stl",
+        "https://raw.githubusercontent.com/DrLex0/print3d-planetary-gear-coaster/b73dfdbb15ab08ee157e8ccfec0642a8c525c28c/Planetary_Gear_Coaster-sun2.stl",
+        "https://raw.githubusercontent.com/DrLex0/print3d-planetary-gear-coaster/b73dfdbb15ab08ee157e8ccfec0642a8c525c28c/Planetary_Gear_Coaster-ring.stl",
+        "https://raw.githubusercontent.com/DrLex0/print3d-planetary-gear-coaster/b73dfdbb15ab08ee157e8ccfec0642a8c525c28c/Planetary_Gear_Coaster-gear.stl"
+      ],
+      "format": "STL"
+    }
+  },
+  {
+    "id": "big-round-bag-clip",
+    "name": "Clip redondo para bolsas",
+    "category": "Utilidad",
+    "summary": "Cierre circular de 32 mm para sujetar la boca recogida de una bolsa.",
+    "creator": "DrLex",
+    "source": "https://github.com/DrLex0/print3d-big-round-bag-clip",
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3d-big-round-bag-clip/f16eb3c038c3ca21da964c3150f0b1edce4b62ec/images/photo1.jpg",
+    "photoKind": "Foto publicada",
+    "published": "2026-12-03",
+    "notes": [],
+    "download": {
+      "method": "file",
+      "url": "https://raw.githubusercontent.com/DrLex0/print3d-big-round-bag-clip/f16eb3c038c3ca21da964c3150f0b1edce4b62ec/BigBagClip32.stl",
+      "format": "STL"
+    }
+  },
+  {
+    "id": "penrose-triangle-optimised",
+    "name": "Triángulo imposible",
+    "category": "Decoración",
+    "summary": "Una escultura que parece un triángulo cerrado desde un ángulo concreto. Incluye el soporte de impresión integrado.",
+    "creator": "DrLex",
+    "source": "https://github.com/DrLex0/print3d-penrose-triangle-optimised",
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3d-penrose-triangle-optimised/61d0d0544e5d552be26dbf7423bf6415db03d935/images/photo1.jpg",
+    "photoKind": "Foto publicada",
+    "published": "2026-12-03",
+    "notes": [
+      "Adaptación de DrLex del diseño de Tomonori."
+    ],
+    "download": {
+      "method": "file",
+      "url": "https://raw.githubusercontent.com/DrLex0/print3d-penrose-triangle-optimised/61d0d0544e5d552be26dbf7423bf6415db03d935/Penrose-near-support.stl",
+      "format": "STL"
+    }
+  },
+  {
+    "id": "fully-printed-bottle-opener",
+    "name": "Destapador de bolsillo",
+    "category": "Utilidad",
+    "summary": "Destapador compacto con agarre texturizado que se imprime en una pieza.",
+    "creator": "DrLex",
+    "source": "https://github.com/DrLex0/print3d-fully-printed-bottle-opener",
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3d-fully-printed-bottle-opener/a8403376dcd249de53c70630092e17a84eaf4201/images/photo1.jpg",
+    "photoKind": "Foto publicada",
+    "published": "2026-12-03",
+    "notes": [],
+    "download": {
+      "method": "file",
+      "url": "https://raw.githubusercontent.com/DrLex0/print3d-fully-printed-bottle-opener/a8403376dcd249de53c70630092e17a84eaf4201/BottleOpener-purelyPrinted-grip.stl",
+      "format": "STL"
+    }
+  },
+  {
     "id": "desk-phone-stand",
     "name": "Soporte de escritorio para celular",
     "category": "Utilidad",

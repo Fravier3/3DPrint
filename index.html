@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f6f8">
+  <meta name="theme-color" content="#fff8fc">
   <meta name="description" content="Descubre personajes, animales y objetos útiles para imprimir en 3D.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -24,27 +24,17 @@
     </div>
   </header>
   <main class="shell">
-    <section class="hero" aria-labelledby="intro">
-      <div class="pitch">
-        <p class="printer">Bambu Lab P2S Combo</p>
-        <h1 id="intro">Tu próxima<br> <em>impresión 3D.</em></h1>
-        <p>Personajes, animales y cosas útiles que puedes fabricar en casa.</p>
-        <a class="primary" href="#explorar">Explorar diseños</a>
-      </div>
-      <button class="hero-feature" id="featured" type="button" hidden>
-        <span class="feature-caption"><strong>Mini pulpo articulado</strong><span>McGybeer · Printables</span></span>
-      </button>
-    </section>
     <section id="explorar" class="explore" aria-labelledby="title">
-      <div class="section-top">
-        <h2 id="title">Explorar diseños</h2>
-        <p id="status" class="status" role="status"></p>
+      <div class="desk-heading">
+        <div><p class="machine">Bambu Lab P2S Combo</p><h1 id="title">Mesa de impresión<span>.</span></h1></div>
       </div>
       <label class="search">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4 4"/></svg>
         <input id="search" type="search" placeholder="Busca por nombre, autor o tema…" aria-label="Buscar diseños">
       </label>
       <nav class="filters" id="filters" aria-label="Filtrar diseños"></nav>
+      <div id="featured" class="picks" aria-label="Selección de diseños"></div>
+      <div class="results-heading"><h2>Modelos</h2><p id="status" class="status" role="status"></p></div>
       <div id="grid" class="grid"></div>
     </section>
     <section id="catalogos" class="directories" aria-labelledby="catalog-title">
@@ -52,7 +42,7 @@
       <div id="directory-grid" class="directory-grid"></div>
     </section>
   </main>
-  <footer class="shell"><strong>3DPrint</strong><span>Consulta el perfil, los materiales y la licencia en la ficha del autor.</span><span id="version">v1.3.0</span></footer>
+  <footer class="shell"><strong>3DPrint</strong><span>Consulta el perfil, los materiales y la licencia en la ficha del autor.</span><span id="version">v1.4.0</span></footer>
   <dialog id="detail" aria-labelledby="dialog-title"><div class="dialog-inner" id="detail-body"></div></dialog>
   <div id="notice" role="status" hidden></div>
   <button id="update" type="button" class="primary update" hidden>Actualizar 3DPrint</button>

@@ -53,7 +53,7 @@ function card(row){
  article.append(open, save, footer);
  return article;
 }
-function render(){const result=filterRows(items,tab,search.value,favs); status.textContent=loading?'Cargando diseños…':result.length+' '+(result.length===1?'diseño':'diseños');if(!loading&&!result.length){grid.replaceChildren(el('p','empty',tab==='Favoritos'?'Todavía no hay favoritos. Toca el corazón de un diseño para guardarlo.':'No hay diseños que coincidan con esta búsqueda.'));return}grid.replaceChildren(...result.map(card))}
+function render(){document.getElementById('featured').hidden = tab !== 'Todo' || Boolean(search.value.trim());const result=filterRows(items,tab,search.value,favs); status.textContent=loading?'Cargando diseños…':result.length+' '+(result.length===1?'diseño':'diseños');if(!loading&&!result.length){grid.replaceChildren(el('p','empty',tab==='Favoritos'?'Todavía no hay favoritos. Toca el corazón de un diseño para guardarlo.':'No hay diseños que coincidan con esta búsqueda.'));return}grid.replaceChildren(...result.map(card))}
 function link(name,url,cls='ghost'){const a=el('a',cls,name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function downloadAction(row, className) {
  const option = row.download;
@@ -143,17 +143,19 @@ for (const catalog of catalogs) {
 }
 const featured = $('featured');
 function renderFeature() {
- const row = items.find(item => item.id === 'mini-octopus');
- if (!row || !featured.hidden) return;
- const caption = featured.querySelector('.feature-caption');
- caption.firstElementChild.textContent = row.name;
- caption.lastElementChild.textContent = [row.creator, row.platform].filter(Boolean).join(' · ');
- featured.prepend(artwork(row, true));
- featured.onclick = () => {
-  clicked = featured;
-  openDetail(row);
- };
- featured.hidden = false;
+ const picks = ['hex-surface-vase', 'planetary-gear-coaster', 'mini-octopus'];
+ featured.replaceChildren();
+ for (const id of picks) {
+  const row = items.find(item => item.id === id);
+  if (!row) continue;
+  const button = el('button', 'pick');
+  button.type = 'button';
+  const caption = el('span', 'pick-copy');
+  caption.append(el('small', null, row.category), el('strong', null, row.name));
+  button.append(artwork(row, true), caption);
+  button.onclick = () => { clicked = button; openDetail(row); };
+  featured.append(button);
+ }
 }
 
 search.oninput = render;
