@@ -3,15 +3,15 @@
     "id": "llavero-panerito",
     "name": "Panerito · Llavero de pan sobao",
     "category": "Utilidad",
-    "summary": "Dos panes dorados en una bolsa de pan criollo de una libra. El sol, las olas y las letras van en relieve, con un ojal integrado en la esquina.",
+    "summary": "Dos panes redondeados dentro de una bolsa blanca de perfil ovalado. El logo Panerito está en relieve en el frente y el dorso es blanco y liso.",
     "creator": "Taller de Francisco",
     "source": "https://github.com/Fravier3/3DPrint/tree/main/public/figuras/panerito",
     "photo": "https://fravier3.github.io/3DPrint/figuras/panerito/Panerito.png",
     "model": "https://fravier3.github.io/3DPrint/figuras/panerito/Panerito.stl",
     "published": "2026-12-03",
     "notes": [
-      "75 × 32 × 8,2 mm. Ojal de 4,8 mm.",
-      "Coloca el reverso plano sobre la cama. Para el relieve, prueba PLA a 0,12 mm por capa.",
+      "75 × 32 × 18,4 mm. Ojal de 4,8 mm.",
+      "Orienta el logo hacia arriba. Por la curvatura inferior, revisa los soportes desde la base y el borde de adhesión en Bambu Studio.",
       "El 3MF incluye cuatro partes por color. Asigna los filamentos en Bambu Studio antes de laminar."
     ],
     "download": {
