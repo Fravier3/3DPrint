@@ -2,7 +2,8 @@ import './style.css';
 import {catalogs,filterRows,filters as catalogFilters,getCatalog,readFavorites,writeFavorites} from './catalog.js';
 import {pwa} from './pwa.js';
 const $=id=>document.getElementById(id), grid=$('grid'), filters=$('filters'), status=$('status'), search=$('search'), dialog=$('detail'), detail=$('detail-body'), base=import.meta.env.BASE_URL;
-let items=[],tab='Todo',loading=true,preview,dispose,noticeTimer,clicked,refreshRevision=0;
+const includedInventory=__INCLUDED_INVENTORY__;
+let items=includedInventory,tab='Todo',preview,dispose,noticeTimer,clicked,refreshRevision=0;
 const storage=(()=>{try{return localStorage}catch{return null}})(),favs=readFavorites(storage);
 function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node}
 function showNotice(msg){clearTimeout(noticeTimer);$('notice').textContent=msg;$('notice').hidden=false;noticeTimer=setTimeout(()=>$('notice').hidden=true,4800)}
@@ -53,7 +54,7 @@ function card(row){
  article.append(open, save, footer);
  return article;
 }
-function render(){document.getElementById('featured').hidden = tab !== 'Todo' || Boolean(search.value.trim());const result=filterRows(items,tab,search.value,favs); status.textContent=loading?'Cargando diseños…':result.length+' '+(result.length===1?'diseño':'diseños');if(!loading&&!result.length){grid.replaceChildren(el('p','empty',tab==='Favoritos'?'Todavía no hay favoritos. Toca el corazón de un diseño para guardarlo.':'No hay diseños que coincidan con esta búsqueda.'));return}grid.replaceChildren(...result.map(card))}
+function render(){document.getElementById('featured').hidden = tab !== 'Todo' || Boolean(search.value.trim());const result=filterRows(items,tab,search.value,favs); status.textContent=result.length+' '+(result.length===1?'diseño':'diseños');if(!result.length){grid.replaceChildren(el('p','empty',tab==='Favoritos'?'Todavía no hay favoritos. Toca el corazón de un diseño para guardarlo.':'No hay diseños que coincidan con esta búsqueda.'));return}grid.replaceChildren(...result.map(card))}
 function link(name,url,cls='ghost'){const a=el('a',cls,name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function downloadAction(row, className) {
  const option = row.download;
@@ -159,20 +160,19 @@ function renderFeature() {
 }
 
 search.oninput = render;
+renderFeature();
 render();
 async function refresh() {
  const revision = ++refreshRevision;
- const result = await getCatalog(base, rows => {
-  if (revision !== refreshRevision || !loading || !rows.length) return;
+ const result = await getCatalog(base, includedInventory, rows => {
+  if (revision !== refreshRevision || items !== includedInventory || JSON.stringify(rows) === JSON.stringify(items)) return;
   items = rows;
-  loading = false;
   renderFeature();
   render();
  });
  if (revision !== refreshRevision) return;
- if (!loading && JSON.stringify(result.rows) === JSON.stringify(items)) return;
- if (result.rows.length || !items.length) items = result.rows;
- loading = false;
+ if (!result.rows.length || JSON.stringify(result.rows) === JSON.stringify(items)) return;
+ items = result.rows;
  renderFeature();
  render();
 }

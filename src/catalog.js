@@ -151,9 +151,9 @@ export function writeFavorites(storage, favorites) {
   }
 }
 
-export async function getCatalog(base, showIncluded) {
-  const options = { signal: AbortSignal.timeout(5500) };
-  const included = fetch(base + 'catalog.json', options).then(response => response.ok ? response.json() : []).then(rows => cleanCatalog(rows, { bundled: true })).catch(() => []);
+export async function getCatalog(base, fallback, showIncluded) {
+  const options = { signal: globalThis.AbortSignal?.timeout?.(5500) };
+  const included = fetch(base + 'catalog.json', options).then(response => response.ok ? response.json() : []).then(rows => cleanCatalog(rows, { bundled: true })).then(rows => rows.length ? rows : fallback).catch(() => fallback);
   if (showIncluded) void included.then(showIncluded);
   try {
     const config = await fetch(base + 'db.json', options).then(response => response.ok ? response.json() : null);
@@ -162,7 +162,7 @@ export async function getCatalog(base, showIncluded) {
     }
     const response = await fetch(config.url + '/rest/v1/print3d_catalog?select=entry&order=added_at.desc&limit=200', {
       headers: { apikey: config.key },
-      signal: AbortSignal.timeout(5500),
+      signal: globalThis.AbortSignal?.timeout?.(5500),
       cache: 'no-store',
     });
     if (!response.ok) throw new Error('Catálogo en línea no disponible');
