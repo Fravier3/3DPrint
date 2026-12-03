@@ -1,42 +1,137 @@
-export const tags=['Todo','Novedades','Mecánica','Decoración','Tecnología','Utilidad','Favoritos'];
-const httpsHost=(value,hosts)=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&hosts.includes(u.hostname)?u.href:''}catch{return ''}};
-const sources=['github.com','makerworld.com','www.makerworld.com','www.printables.com','printables.com'];
-const modelHosts=['raw.githubusercontent.com'];
-const named=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
-export function cleanCatalog(raw){
- if(!Array.isArray(raw))return [];
- const seen=new Set();return raw.slice(0,500).flatMap(row=>{
-  if(!row||typeof row!=='object')return [];
-  const id=named(row.id,90),name=named(row.name,110),source=httpsHost(row.source,sources);
-  if(!/^[a-z0-9-]+$/.test(id)||!name||!source||seen.has(id))return [];
-  const category=tags.slice(2,-1).includes(row.category)?row.category:'Utilidad';
-  const maker=source.includes('://makerworld.com/')||source.includes('://www.makerworld.com/');
-  const model=httpsHost(row.model,modelHosts);
-  const kind=/\.3mf$/i.test(model)?'3MF':/\.stl$/i.test(model)?'STL':'';
-  const list=Array.isArray(row.notes)?row.notes.slice(0,5).map(n=>named(n,185)).filter(Boolean):[];
-  seen.add(id);return [{id,name,source,category,maker,kind,model:kind?model:'',photo:httpsHost(row.photo,modelHosts),photoKind:row.photoKind==='Foto publicada'?'Foto publicada':'Vista publicada',creator:named(row.creator,70),summary:named(row.summary,280),license:named(row.license,65)||'Ver licencia del autor',published:named(row.published,30),notes:list}];
- });
+const categories = ['Utilidad', 'Personajes', 'Animales', 'Decoración', 'Mecánica', 'Tecnología'];
+
+export const filters = [
+  ['Todo', 'Todos'],
+  ['Utilidad', 'Cosas útiles'],
+  ...categories.slice(1).map(category => [category, category]),
+  ['Novedades', 'Novedades'],
+  ['Favoritos', 'Favoritos'],
+];
+
+export const catalogs = [
+  { name: 'MakerWorld', url: 'https://makerworld.com/en', description: 'Modelos con perfiles de impresión para Bambu Lab.', color: 'green' },
+  { name: 'Printables', url: 'https://www.printables.com/', description: 'Piezas útiles, colecciones y archivos STL.', color: 'orange' },
+  { name: 'Thingiverse', url: 'https://www.thingiverse.com/', description: 'Figuras, accesorios y diseños de la comunidad.', color: 'blue' },
+  { name: 'Thangs', url: 'https://thangs.com/', description: 'Busca modelos en distintas bibliotecas.', color: 'violet' },
+];
+
+const sources = new Map([
+  ['github.com', 'GitHub'],
+  ['makerworld.com', 'MakerWorld'],
+  ['www.makerworld.com', 'MakerWorld'],
+  ['printables.com', 'Printables'],
+  ['www.printables.com', 'Printables'],
+  ['www.thingiverse.com', 'Thingiverse'],
+  ['thingiverse.com', 'Thingiverse'],
+  ['www.makeronline.com', 'Makeronline'],
+  ['thangs.com', 'Thangs'],
+]);
+
+const modelHosts = ['raw.githubusercontent.com'];
+const photoHosts = [
+  ...modelHosts,
+  'media.printables.com',
+  'files.printables.com',
+  'makerworld.bblmw.com',
+  'cdn.thingiverse.com',
+  'cdn-acop.makeronline.com',
+];
+
+function httpsHost(value, hosts) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && hosts.includes(url.host) ? url.href : '';
+  } catch {
+    return '';
+  }
 }
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
-export function filterRows(rows,tab,query,favs,now=Date.now()){
- const q=norm(query.trim());return rows.filter(row=>{
-  if(tab==='Favoritos'&&!favs.has(row.id))return false;
-  if(tab==='Novedades'&&!(Date.parse(row.published)>=now-14*86400000&&Date.parse(row.published)<=now))return false;
-  if(tags.slice(2,-1).includes(tab)&&row.category!==tab)return false;
-  return !q||q.split(/\s+/).every(t=>norm([row.name,row.creator,row.category,row.summary,row.kind].join(' ')).includes(t));
- });
+
+const named = (value, length) => typeof value === 'string' ? value.trim().slice(0, length) : '';
+
+export function cleanCatalog(raw) {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set();
+  return raw.slice(0, 500).flatMap(row => {
+    if (!row || typeof row !== 'object') return [];
+    const id = named(row.id, 90);
+    const name = named(row.name, 110);
+    const source = httpsHost(row.source, [...sources.keys()]);
+    if (!/^[a-z0-9-]+$/.test(id) || !name || !source || seen.has(id)) return [];
+
+    const platform = sources.get(new URL(source).hostname);
+    const model = httpsHost(row.model, modelHosts);
+    const extension = model ? new URL(model).pathname.match(/\.(stl|3mf)$/i)?.[1] : '';
+    const kind = extension?.toUpperCase() || '';
+    const notes = Array.isArray(row.notes) ? row.notes.slice(0, 5).map(note => named(note, 185)).filter(Boolean) : [];
+    seen.add(id);
+    return [{
+      id, name, source, platform, kind, model: kind ? model : '',
+      category: categories.includes(row.category) ? row.category : 'Utilidad',
+      maker: platform === 'MakerWorld',
+      photo: httpsHost(row.photo, photoHosts),
+      photoKind: row.photoKind === 'Foto publicada' ? 'Foto publicada' : 'Vista publicada',
+      creator: named(row.creator, 70),
+      summary: named(row.summary, 280),
+      license: named(row.license, 65) || 'Ver licencia del autor',
+      published: named(row.published, 30),
+      notes,
+    }];
+  });
 }
-export function readFavorites(storage){try{const data=JSON.parse(storage.getItem('3dprint-favorites-v1')||'[]');return new Set(Array.isArray(data)?data.filter(x=>typeof x==='string'):[])}catch{return new Set()}}
-export function writeFavorites(storage,favs){try{storage.setItem('3dprint-favorites-v1',JSON.stringify([...favs]));return true}catch{return false}}
-export async function getCatalog(base){
- const force={signal:AbortSignal.timeout(5500)};
- const recent=fetch(base+'catalog.json',force).then(r=>r.ok?r.json():[]).then(cleanCatalog).catch(()=>[]);
- try {
-  const config=await fetch(base+'db.json',force).then(r=>r.ok?r.json():null);
-  if(!config||!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(config.url)||!config.key?.startsWith('sb_publishable_'))return {rows:await recent,live:false};
-  const response=await fetch(config.url+'/rest/v1/print3d_catalog?select=entry&order=added_at.desc&limit=200',{headers:{apikey:config.key},signal:AbortSignal.timeout(5500),cache:'no-store'});
-  if(!response.ok)throw Error('Catálogo en línea no disponible');
-  const arr=await response.json();const live=cleanCatalog(arr.map(i=>i.entry));
-  return {rows:cleanCatalog([...live,...await recent]),live:true};
- }catch{return {rows:await recent,live:false}}
+
+const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+export function filterRows(rows, tab, query, favorites, now = Date.now()) {
+  const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
+  const today = Date.parse(new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Puerto_Rico' }) + 'T00:00:00Z');
+  return rows.filter(row => {
+    if (tab === 'Favoritos' && !favorites.has(row.id)) return false;
+    if (tab === 'Novedades' && !(Date.parse(row.published) >= today - 14 * 86400000 && Date.parse(row.published) <= today)) return false;
+    if (categories.includes(tab) && row.category !== tab) return false;
+    const text = normalize([row.name, row.creator, row.category, row.summary, row.kind, row.platform, ...row.notes].join(' '));
+    return terms.every(term => text.includes(term));
+  });
+}
+
+export function readFavorites(storage) {
+  try {
+    const items = JSON.parse(storage.getItem('3dprint-favorites-v1') || '[]');
+    return new Set(Array.isArray(items) ? items.filter(item => typeof item === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+export function writeFavorites(storage, favorites) {
+  try {
+    storage.setItem('3dprint-favorites-v1', JSON.stringify([...favorites]));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function getCatalog(base, showIncluded) {
+  const options = { signal: AbortSignal.timeout(5500) };
+  const included = fetch(base + 'catalog.json', options).then(response => response.ok ? response.json() : []).then(cleanCatalog).catch(() => []);
+  if (showIncluded) void included.then(showIncluded);
+  try {
+    const config = await fetch(base + 'db.json', options).then(response => response.ok ? response.json() : null);
+    if (!config || !/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(config.url) || !config.key?.startsWith('sb_publishable_')) {
+      return { rows: await included, live: false };
+    }
+    const response = await fetch(config.url + '/rest/v1/print3d_catalog?select=entry&order=added_at.desc&limit=200', {
+      headers: { apikey: config.key },
+      signal: AbortSignal.timeout(5500),
+      cache: 'no-store',
+    });
+    if (!response.ok) throw new Error('Catálogo en línea no disponible');
+    const remote = cleanCatalog((await response.json()).map(row => row.entry));
+    const local = await included;
+    const updates = new Map(remote.map(row => [row.id, row]));
+    const localIds = new Set(local.map(row => row.id));
+    const additions = remote.filter(row => !localIds.has(row.id));
+    return { rows: [...additions, ...local.map(row => updates.get(row.id) || row)], live: true };
+  } catch {
+    return { rows: await included, live: false };
+  }
 }

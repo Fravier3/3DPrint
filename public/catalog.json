@@ -1,6 +1,259 @@
 [
- {"id":"gearfinity","name":"Gearfinity","creator":"Gearfinity","category":"Mecánica","summary":"Construye mecanismos modulares con engranajes, ejes y manivelas intercambiables.","source":"https://github.com/gearfinity/gearfinity","model":"https://raw.githubusercontent.com/gearfinity/gearfinity/refs/heads/main/_all_parts/crank_arm-1.STL","photo":"https://raw.githubusercontent.com/gearfinity/gearfinity/refs/heads/main/crank_module/crank_module_1.png","license":"MIT","published":"2026-12-03","notes":["La vista 3D muestra el brazo de una manivela.","Consulta la lista de piezas del módulo que quieras montar."]},
- {"id":"iris","name":"Iris animatrónico","creator":"HeyPCB","category":"Tecnología","summary":"Una cabeza robótica de hardware abierto con ojos, párpados y cejas móviles.","source":"https://github.com/HeyPCB/iris","model":"https://raw.githubusercontent.com/HeyPCB/iris/refs/heads/main/cad/out/parts/face_shell.stl","license":"CERN-OHL-S-2.0","published":"2026-12-03","notes":["La vista 3D muestra la carcasa frontal.","Proyecto avanzado. Requiere electrónica, montaje y piezas adicionales."]},
- {"id":"gearclock","name":"GearClock","creator":"Wyolum","category":"Mecánica","summary":"Un reloj de engranajes expuestos que puedes fabricar por piezas.","source":"https://github.com/wyolum/GearClock","model":"https://raw.githubusercontent.com/wyolum/GearClock/refs/heads/master/fabricate/3D_printed/gears4_1_drive.stl","license":"MIT","published":"2026-12-03","notes":["La vista 3D muestra un engranaje, no el reloj completo.","Revisa materiales y componentes adicionales antes de empezar."]},
- {"id":"printed-clocks","name":"Relojes de péndulo","creator":"MrBunsy","category":"Decoración","summary":"Una colección de relojes mecánicos con diseños, fotos y guías de montaje.","source":"https://github.com/MrBunsy/3DPrintedClocks","photo":"https://raw.githubusercontent.com/MrBunsy/3DPrintedClocks/refs/heads/master/images/clock_07_photo_small.jpg","photoKind":"Foto publicada","license":"CERN-OHL-S-2.0","published":"2026-12-03","notes":["Modelos y archivos disponibles desde la documentación del autor.","Algunos diseños requieren rodamientos, tornillería o pesas."]}
+  {
+    "id": "crystal-dragon",
+    "name": "Dragón de cristal",
+    "category": "Animales",
+    "source": "https://makerworld.com/en/models/55289",
+    "summary": "Dragón articulado con escamas geométricas y una cola flexible.",
+    "creator": "Saber3D",
+    "published": "2026-12-02",
+    "photo": "https://makerworld.bblmw.com/makerworld/model/USfc798616b17b98/design/2024-01-05_ea6e4cfb2c08a8.png",
+    "notes": [
+      "Revisa las variantes y el perfil disponible para tu impresora en MakerWorld."
+    ]
+  },
+  {
+    "id": "rugged-box",
+    "name": "Caja resistente personalizable",
+    "category": "Utilidad",
+    "source": "https://www.printables.com/model/258431-rugged-box-parametric",
+    "summary": "Estuche con bisagra y cierres para guardar herramientas pequeñas, repuestos o accesorios.",
+    "creator": "Whity",
+    "published": "2026-12-02",
+    "notes": [
+      "La ficha incluye variantes y archivos paramétricos para ajustar el tamaño."
+    ],
+    "photo": "https://media.printables.com/media/prints/258431/images/2362183_fd1aff76-7db1-4c13-9908-66b64e2ff041/rugged-box-parametric-01.png"
+  },
+  {
+    "id": "dummy-13",
+    "name": "DUMMY 13",
+    "category": "Personajes",
+    "source": "https://www.printables.com/model/981111-dummy-13-version-10",
+    "summary": "Figura de acción articulada con armazón y armadura separados. Puedes mezclar colores.",
+    "creator": "soozafone",
+    "published": "2026-12-02",
+    "license": "CC BY 4.0",
+    "notes": [
+      "Imprime las piezas por separado y sigue la guía de ensamblaje."
+    ],
+    "photo": "https://media.printables.com/media/prints/981111/images/7608415_5e574d64-9213-459b-9de4-6aa2f00f1884_d36b0ddc-c7d9-4446-9cae-7d8fdd970e08/rainbow-text.jpg"
+  },
+  {
+    "id": "flexi-rex",
+    "name": "Dinosaurio Flexi Rex",
+    "category": "Animales",
+    "source": "https://www.thingiverse.com/thing:2738211",
+    "summary": "Tiranosaurio flexible con enlaces reforzados que se imprime en una sola pieza.",
+    "creator": "DrLex",
+    "published": "2026-12-02",
+    "photo": "https://cdn.thingiverse.com/assets/16/38/94/16/26/rex-imp1.jpg",
+    "photoKind": "Foto publicada",
+    "model": "https://raw.githubusercontent.com/DrLex0/print3d-FlexiRex/master/Flexi-Rex-improved.stl",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "quick-release-phone-stand",
+    "name": "Soporte rápido para celular",
+    "creator": "Arron_mollet22",
+    "category": "Utilidad",
+    "source": "https://www.thingiverse.com/thing:3681512",
+    "summary": "Soporte de escritorio con mecanismo de agarre y liberación para colocar y retirar el teléfono.",
+    "photo": "https://cdn.thingiverse.com/assets/4e/7b/a7/d1/37/DSC02798-2.jpg",
+    "photoKind": "Foto publicada",
+    "published": "2026-12-02",
+    "notes": [
+      "Comprueba el ancho del teléfono con su funda y revisa las piezas de montaje."
+    ]
+  },
+  {
+    "id": "gridfinity",
+    "name": "Bandejas modulares Gridfinity",
+    "category": "Utilidad",
+    "source": "https://github.com/kennetek/gridfinity-rebuilt-openscad",
+    "summary": "Organiza tornillos, brocas y herramientas con bandejas que encajan en bases modulares.",
+    "creator": "kennetek",
+    "published": "2026-12-02",
+    "photo": "https://raw.githubusercontent.com/kennetek/gridfinity-rebuilt-openscad/main/docs/images/slicer_bin.png",
+    "notes": [
+      "Puedes usar los archivos OpenSCAD para generar bandejas a la medida."
+    ]
+  },
+  {
+    "id": "honeycomb-wall",
+    "name": "Panel organizador de pared",
+    "category": "Utilidad",
+    "source": "https://www.printables.com/model/152592-honeycomb-storage-wall",
+    "summary": "Panel modular en forma de panal para colgar herramientas y combinar accesorios en el taller.",
+    "creator": "RostaP",
+    "published": "2026-12-02",
+    "photo": "https://media.printables.com/media/prints/152592/images/1442410_b64ad22a-1849-42fe-b6ad-f3227f4bb652/resize_img_5848.jpg"
+  },
+  {
+    "id": "mini-octopus",
+    "name": "Mini pulpo articulado",
+    "category": "Animales",
+    "source": "https://www.printables.com/model/178035-cute-mini-octopus",
+    "summary": "Pulpo pequeño con tentáculos articulados para regalar o probar una pieza móvil.",
+    "creator": "McGybeer",
+    "published": "2026-12-02",
+    "photo": "https://media.printables.com/media/prints/178035/images/1667589_5eb7891e-0a97-41fd-a9bb-7cc6b828a244/79ce327ccf19c444d662164138038e4b_display_large_17.jpg"
+  },
+  {
+    "id": "lucky-13",
+    "name": "LUCKY 13",
+    "category": "Personajes",
+    "source": "https://www.printables.com/model/148367-lucky-13-printable-jointed-figure",
+    "summary": "Figura humanoide articulada con piezas intercambiables y accesorios imprimibles.",
+    "creator": "soozafone",
+    "published": "2026-12-02",
+    "notes": [
+      "Consulta la lista de piezas y las instrucciones del autor antes de imprimir."
+    ],
+    "photo": "https://media.printables.com/media/prints/148367/images/1395959_27136944-1d13-4161-b560-6469b7a9eb61/05.jpg"
+  },
+  {
+    "id": "usb-honeycomb-holder",
+    "name": "Organizador USB para panel",
+    "category": "Utilidad",
+    "source": "https://www.printables.com/model/494859-honeycomb-wall-usb-cable-holder",
+    "summary": "Soporte para dejar a mano los cables USB en un panel organizador tipo panal.",
+    "creator": "illuminati",
+    "published": "2026-12-02",
+    "notes": [
+      "Diseñado como accesorio para Honeycomb Storage Wall."
+    ],
+    "photo": "https://media.printables.com/media/prints/494859/images/4031337_ff006e4c-c641-4a78-a4c3-5c1420bb061c/photo_2023-05-31_10-53-24.jpg"
+  },
+  {
+    "id": "desk-cable-clip",
+    "name": "Guías de cables para escritorio",
+    "category": "Utilidad",
+    "source": "https://www.printables.com/model/1928868-desk-edge-cable-clip-set-6-sizes-adhesive",
+    "summary": "Clips adhesivos en seis tamaños para mantener a mano los cables en el borde del escritorio.",
+    "creator": "",
+    "published": "2026-12-02",
+    "notes": [
+      "Mide el diámetro de tus cables y consulta el adhesivo recomendado en la ficha."
+    ],
+    "photo": "https://media.printables.com/media/prints/f26540cb-30aa-4b0e-b3fc-455f9d89523a/images/14612414_2c31af7e-d097-4821-9841-60dc93efe222_9b7def8f-5745-4e7a-95f6-bfd94dad788a/01-hero.png"
+  },
+  {
+    "id": "self-watering-planter",
+    "name": "Maceta con autorriego",
+    "category": "Decoración",
+    "source": "https://www.printables.com/model/1557962-self-watering-planter-pot",
+    "summary": "Maceta de escritorio con depósito para regar una planta pequeña.",
+    "creator": "3Dean",
+    "published": "2026-12-02",
+    "notes": [
+      "Comprueba que el depósito retenga el agua antes de usarlo dentro de casa."
+    ],
+    "photo": "https://media.printables.com/media/prints/d1320266-97f7-418e-9aaf-164c541ed854/images/11742032_1e86cd73-ccf2-4cbb-9d1d-7145d50ace67_b2fc2155-4cf2-4c26-9407-22513da52828/image_2026-01-15_221721616.png"
+  },
+  {
+    "id": "bag-clip",
+    "name": "Clip ajustable para bolsas",
+    "category": "Utilidad",
+    "source": "https://makerworld.com/en/models/3392583",
+    "summary": "Cierra paquetes con un clip articulado. El personalizador permite escoger entre 30 y 200 mm.",
+    "creator": "",
+    "published": "2026-12-02",
+    "notes": [
+      "La medida se configura en MakerWorld."
+    ]
+  },
+  {
+    "id": "transformable-robot",
+    "name": "Camión robot transformable",
+    "category": "Personajes",
+    "source": "https://makerworld.com/en/models/21960",
+    "summary": "Figura transformable que pasa de camión a robot con articulaciones que se imprimen juntas.",
+    "creator": "mocodroid",
+    "published": "2026-12-02",
+    "photo": "https://makerworld.bblmw.com/makerworld/model/USa5fe685ad8de68/design/2023-09-26_s93f7e86nrk9.jpg"
+  },
+  {
+    "id": "capybara-flexi",
+    "name": "Capibara articulado",
+    "category": "Animales",
+    "source": "https://www.makeronline.com/en/model/Capybara%20Cute%20Print%20In%20Place%20Mini/313713.html",
+    "summary": "Capibara miniatura que se imprime con las articulaciones en su lugar.",
+    "creator": "",
+    "published": "2026-12-02",
+    "photo": "https://cdn-acop.makeronline.com/asop/2026-07/21/png/178459930333713100-6a5ed307524f_thumbnail.png"
+  },
+  {
+    "id": "benchy",
+    "name": "3DBenchy",
+    "category": "Tecnología",
+    "source": "https://github.com/CreativeTools/3DBenchy",
+    "summary": "Bote de prueba para comparar el acabado, los puentes y el detalle de tus impresiones.",
+    "creator": "Creative Tools",
+    "published": "2026-12-02",
+    "model": "https://raw.githubusercontent.com/CreativeTools/3DBenchy/master/Single-part/3DBenchy.stl",
+    "photo": "https://cdn.thingiverse.com/assets/ee/dc/9a/fb/74/1_3D-printed_3DBenchy_by_Creative-Tools.com.JPG"
+  },
+  {
+    "id": "gearfinity",
+    "name": "Gearfinity",
+    "creator": "Gearfinity",
+    "category": "Mecánica",
+    "summary": "Construye mecanismos modulares con engranajes, ejes y manivelas intercambiables.",
+    "source": "https://github.com/gearfinity/gearfinity",
+    "model": "https://raw.githubusercontent.com/gearfinity/gearfinity/refs/heads/main/_all_parts/crank_arm-1.STL",
+    "photo": "https://raw.githubusercontent.com/gearfinity/gearfinity/refs/heads/main/crank_module/crank_module_1.png",
+    "license": "MIT",
+    "published": "2026-12-03",
+    "notes": [
+      "La vista 3D muestra el brazo de una manivela.",
+      "Consulta la lista de piezas del módulo que quieras montar."
+    ]
+  },
+  {
+    "id": "iris",
+    "name": "Iris animatrónico",
+    "creator": "HeyPCB",
+    "category": "Tecnología",
+    "summary": "Una cabeza robótica de hardware abierto con ojos, párpados y cejas móviles.",
+    "source": "https://github.com/HeyPCB/iris",
+    "model": "https://raw.githubusercontent.com/HeyPCB/iris/refs/heads/main/cad/out/parts/face_shell.stl",
+    "license": "CERN-OHL-S-2.0",
+    "published": "2026-12-03",
+    "notes": [
+      "La vista 3D muestra la carcasa frontal.",
+      "Proyecto avanzado. Requiere electrónica, montaje y piezas adicionales."
+    ]
+  },
+  {
+    "id": "gearclock",
+    "name": "GearClock",
+    "creator": "Wyolum",
+    "category": "Mecánica",
+    "summary": "Un reloj de engranajes expuestos que puedes fabricar por piezas.",
+    "source": "https://github.com/wyolum/GearClock",
+    "model": "https://raw.githubusercontent.com/wyolum/GearClock/refs/heads/master/fabricate/3D_printed/gears4_1_drive.stl",
+    "license": "MIT",
+    "published": "2026-12-03",
+    "notes": [
+      "La vista 3D muestra un engranaje, no el reloj completo.",
+      "Revisa materiales y componentes adicionales antes de empezar."
+    ]
+  },
+  {
+    "id": "printed-clocks",
+    "name": "Relojes de péndulo",
+    "creator": "MrBunsy",
+    "category": "Decoración",
+    "summary": "Una colección de relojes mecánicos con diseños, fotos y guías de montaje.",
+    "source": "https://github.com/MrBunsy/3DPrintedClocks",
+    "photo": "https://raw.githubusercontent.com/MrBunsy/3DPrintedClocks/refs/heads/master/images/clock_07_photo_small.jpg",
+    "photoKind": "Foto publicada",
+    "license": "CERN-OHL-S-2.0",
+    "published": "2026-12-03",
+    "notes": [
+      "Modelos y archivos disponibles desde la documentación del autor.",
+      "Algunos diseños requieren rodamientos, tornillería o pesas."
+    ]
+  }
 ]
