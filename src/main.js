@@ -28,6 +28,7 @@ function categoryIcon(path) {
 function artwork(row, eager = false) {
  const [style, path] = categories[row.category];
  const art = el('span', 'card-art ' + style);
+ if(row.id==='llavero-panerito') art.classList.add('panerito-art');
  art.append(categoryIcon(path));
  if (!row.photo) return art;
  const image = el('img');
@@ -161,6 +162,9 @@ function renderFeature() {
  }
 }
 
+const selectedId = new URLSearchParams(location.search).get('modelo');
+const selectedItem = selectedId && includedInventory.find(row => row.id === selectedId);
+if (selectedItem) openDetail(selectedItem);
 search.oninput = render;
 renderFeature();
 render();

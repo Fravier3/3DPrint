@@ -315,3 +315,5 @@ body { background:linear-gradient(150deg,#fff8fc 8%,#f6faff 55%,#fff9fc); }
  .filters { flex-wrap:nowrap; overflow-x:auto; padding:4px 2px 8px; margin:9px 0; }
  .chip { flex:none; }
 }
+
+.card-art.panerito-art img { object-fit: contain; background: #d6d1ca; }

@@ -1,5 +1,5 @@
 // Geometry-only orbit viewer for phones or browser sessions without WebGL.
-export function canvasViewer(host,geometry){
+export function canvasViewer(host,geometry,approvedView=false){
  const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
  if(!ctx)throw Error('No hay contexto de dibujo');
  canvas.tabIndex=0;
@@ -14,13 +14,19 @@ export function canvasViewer(host,geometry){
    triangles.push(face);
   }}
  if(!triangles.length)throw Error('Sin caras');
- let angle=.76,elevation=-.57,scale=1,frame=0,W=0,H=0;const fingers=new Map();const colors=['#395f47','#4d7756','#659766','#86b472','#a6cf80','#c9ee92','#e2f7ae'];
+ let angle=approvedView?Math.PI-Math.atan2(70,91):.76,elevation=approvedView?-Math.atan2(69,Math.hypot(70,91)):-.57,scale=1,frame=0,W=0,H=0;const fingers=new Map();const colors=['#395f47','#4d7756','#659766','#86b472','#a6cf80','#c9ee92','#e2f7ae'];
  function render(){
   frame=0;if(!W||!H)return;
   ctx.clearRect(0,0,W,H);ctx.fillStyle='#102d23';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#426050';for(let y=12;y<H;y+=18)for(let x=12;x<W;x+=18)ctx.fillRect(x,y,1.1,1.1);
   const a=Math.cos(angle),s=Math.sin(angle),b=Math.cos(elevation),q=Math.sin(elevation), zoom=Math.min(W,H)*.66*scale;
-  function project([x,y,z]){const u=a*x+s*z,v=-s*x+a*z,d=q*y+b*v, f=zoom/(1+d*.22);return [W/2+u*f,H/2-(b*y-q*v)*f,d]}
+  function project([x,y,z]){
+   if(approvedView){
+    const u=-a*x-s*z, v=s*x-a*z;
+    const up=b*y+q*v, depth=q*y-b*v;
+    const roll=Math.PI/12, k=Math.min(W/88,H/56)*span*scale;
+    return [W/2+(u*Math.cos(roll)-up*Math.sin(roll))*k,H/2-(u*Math.sin(roll)+up*Math.cos(roll))*k,depth];
+   }const u=a*x+s*z,v=-s*x+a*z,d=q*y+b*v, f=zoom/(1+d*.22);return [W/2+u*f,H/2-(b*y-q*v)*f,d]}
   const drawn=triangles.map(t=>{const p=t.map(project),[i,j,k]=p;return {p,rgb:t.rgb,z:(i[2]+j[2]+k[2])/3}});
   drawn.sort((a,b)=>b.z-a.z);
   for(const {p,z,rgb} of drawn){const [i,j,k]=p;const area=(j[0]-i[0])*(k[1]-i[1])-(j[1]-i[1])*(k[0]-i[0]);if(Math.abs(area)<.02)continue;

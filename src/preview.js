@@ -1,4 +1,4 @@
-import { Box3,Color,DirectionalLight,GridHelper,HemisphereLight,Mesh,MeshStandardMaterial,PerspectiveCamera,Scene,Vector3,WebGLRenderer } from 'three';
+import { Box3,Color,DirectionalLight,GridHelper,HemisphereLight,Mesh,MeshStandardMaterial,PerspectiveCamera,OrthographicCamera,Scene,Vector3,WebGLRenderer } from 'three';
 import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {canvasViewer} from './preview-canvas.js';
@@ -18,15 +18,27 @@ export async function mountPreview(host,row,signal){
   if(!Number.isFinite(max)||max<=0)throw Error('Sin malla');
   root.position.sub(center);
   const scene=new Scene(); scene.background=new Color(0x102d23);
-  const camera=new PerspectiveCamera(36,1,max/160,max*30);camera.position.set(max*1.45,max*1.12,max*1.65);camera.lookAt(0,0,0);
+  const approvedView=row.id==='llavero-panerito';
+  const camera=approvedView ? new OrthographicCamera(-44,44,44,-44,.1,max*30) : new PerspectiveCamera(36,1,max/160,max*30);
+  if(approvedView){
+   camera.position.set(70,69,91);
+   camera.lookAt(0,0,0);
+   camera.rotateZ(-Math.PI/12);
+   camera.up.set(0,1,0).applyQuaternion(camera.quaternion);
+  }else{
+   camera.position.set(max*1.45,max*1.12,max*1.65);camera.lookAt(0,0,0);
+  }
   const sun=new DirectionalLight(0xfff7df,3);sun.position.set(max,max*2,max);scene.add(new HemisphereLight(0xf0ffdd,0x294138,2),sun,root);
   grid=new GridHelper(max*2.6,18,0x587461,0x365446);grid.position.y=-size.y/2;scene.add(grid);
   const surface=document.createElement('canvas');const gl=surface.getContext('webgl2',{antialias:true,powerPreference:'low-power'});
-  if(!gl){const off=canvasViewer(host,geometry);return ()=>{off();dispose()}}
+  if(!gl){const off=canvasViewer(host,geometry,approvedView);return ()=>{off();dispose()}}
   renderer=new WebGLRenderer({canvas:surface,context:gl,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(1.7,devicePixelRatio||1));renderer.domElement.setAttribute('aria-label','Visor interactivo de la pieza');host.replaceChildren(renderer.domElement);host.classList.add('ready');
   controls=new OrbitControls(camera,renderer.domElement);controls.minDistance=max*.9;controls.maxDistance=max*6;controls.enablePan=false;
   const draw=()=>renderer.render(scene,camera);
-  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw()};
+  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;if(approvedView){
+   const halfWidth=Math.max(44,28*w/h);
+   camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfWidth*h/w;camera.bottom=-camera.top;
+  }else camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw()};
   controls.addEventListener('change',draw);observer=new ResizeObserver(resize);observer.observe(host);resize();return dispose;
  }catch(e){dispose();throw e}
 }

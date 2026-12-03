@@ -17,7 +17,7 @@ function catalogCard(row) {
     const label = row.download?.files ? 'Descargar pieza ' + (index + 1) : row.download ? 'Descargar ' + (row.download.method === 'archive' ? 'ZIP' : row.download.format) : 'Ver en ' + row.platform;
     return `<a class="card-download" href="${escapeHtml(url)}">${escapeHtml(label)}</a>`;
   });
-  return `<article class="card"><a class="open" href="${escapeHtml(row.source)}"><span class="card-art">${photo}<span class="badge">${escapeHtml(row.category)}</span></span><span class="card-copy"><strong>${escapeHtml(row.name)}</strong><span class="desc">${escapeHtml(row.summary)}</span></span></a><div class="card-actions">${links.join(' ')}</div></article>`;
+  return `<article class="card"><a class="open" href="${escapeHtml(row.source)}"><span class="card-art${row.id === 'llavero-panerito' ? ' panerito-art' : ''}">${photo}<span class="badge">${escapeHtml(row.category)}</span></span><span class="card-copy"><strong>${escapeHtml(row.name)}</strong><span class="desc">${escapeHtml(row.summary)}</span></span></a><div class="card-actions">${links.join(' ')}</div></article>`;
 }
 
 export default defineConfig(({ command }) => ({

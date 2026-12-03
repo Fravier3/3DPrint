@@ -152,7 +152,7 @@ export function writeFavorites(storage, favorites) {
 }
 
 export async function getCatalog(base, fallback, showIncluded) {
-  const options = { signal: globalThis.AbortSignal?.timeout?.(5500) };
+  const options = { cache: 'no-store', signal: globalThis.AbortSignal?.timeout?.(5500) };
   const included = fetch(base + 'catalog.json', options).then(response => response.ok ? response.json() : []).then(rows => cleanCatalog(rows, { bundled: true })).then(rows => rows.length ? rows : fallback).catch(() => fallback);
   if (showIncluded) void included.then(showIncluded);
   try {

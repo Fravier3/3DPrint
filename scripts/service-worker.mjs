@@ -16,5 +16,5 @@ self.addEventListener('fetch',e=>{
  if(r.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
  const relative='./'+u.pathname.slice(scope.pathname.length), same=ASSETS.includes(relative);
  if(r.mode==='navigate')e.respondWith(fetch(r,{cache:'reload'}).then(res=>res.ok?res:caches.open(C).then(x=>x.match('./inventario.html'))).catch(()=>caches.open(C).then(x=>x.match('./inventario.html'))));
- else if(same)e.respondWith(caches.open(C).then(async cache=>{if(relative==='./catalog.json'||relative==='./db.json'){try{const res=await fetch(r);if(res.ok){await cache.put(r,res.clone());return res}}catch{}}return await cache.match(r)||fetch(r)}));
+ else if(same)e.respondWith(caches.open(C).then(async cache=>{if(relative==='./catalog.json'||relative==='./db.json'){try{const res=await fetch(r,{cache:"no-store"});if(res.ok){await cache.put(r,res.clone());return res}}catch{}}return await cache.match(r)||fetch(r)}));
 });`);
