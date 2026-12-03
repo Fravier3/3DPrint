@@ -28,7 +28,7 @@ const sources = new Map([
   ['thangs.com', 'Thangs'],
 ]);
 
-const modelHosts = ['raw.githubusercontent.com', 'files.printables.com'];
+const modelHosts = ['fravier3.github.io', 'raw.githubusercontent.com', 'files.printables.com'];
 const sourceHosts = [...sources.keys()];
 const printableFile = /\.(stl|3mf)$/i;
 const photoHosts = [
@@ -43,6 +43,7 @@ const photoHosts = [
 function httpsHost(value, hosts) {
   try {
     const url = new URL(value);
+    if (url.hostname === 'fravier3.github.io' && !/^\/3DPrint\/figuras\/[a-z0-9-]+\/[a-zA-Z0-9_-]+\.(?:3mf|stl|png)$/.test(url.pathname)) return '';
     return url.protocol === 'https:' && !url.username && !url.password && hosts.includes(url.host) ? url.href : '';
   } catch {
     return '';

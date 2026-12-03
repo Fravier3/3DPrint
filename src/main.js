@@ -143,7 +143,7 @@ for (const catalog of catalogs) {
 }
 const featured = $('featured');
 function renderFeature() {
- const picks = ['hex-surface-vase', 'planetary-gear-coaster', 'mini-octopus'];
+ const picks = ['robot-sebas', 'planetary-gear-coaster', 'mini-octopus'];
  featured.replaceChildren();
  for (const id of picks) {
   const row = items.find(item => item.id === id);

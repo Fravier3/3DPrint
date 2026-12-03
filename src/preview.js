@@ -13,7 +13,7 @@ export async function mountPreview(host,row,signal){
  const dispose=()=>{observer?.disconnect();controls?.dispose();renderer?.dispose();renderer?.domElement.remove();host.classList.remove('ready');root?.traverse(o=>{o.geometry?.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))m?.dispose()});grid?.geometry.dispose();grid?.material.dispose()};
  try{
   if(row.kind!=='STL')throw Error('Formato no disponible para vista previa');
-  const geometry=new STLLoader().parse(data.buffer);if(!geometry?.attributes.position.count)throw Error('Sin malla');root=new Mesh(geometry,new MeshStandardMaterial({color:0xc8f489,metalness:.17,roughness:.43}));
+  const geometry=new STLLoader().parse(data.buffer);if(!geometry?.attributes.position.count)throw Error('Sin malla');root=new Mesh(geometry,new MeshStandardMaterial({color:geometry.hasColors ? 0xffffff : 0xc8f489,vertexColors:Boolean(geometry.hasColors),metalness:.17,roughness:.43}));
   root.rotation.x=-Math.PI/2; const bounds=new Box3().setFromObject(root), size=bounds.getSize(new Vector3()), center=bounds.getCenter(new Vector3()), max=Math.max(size.x,size.y,size.z);
   if(!Number.isFinite(max)||max<=0)throw Error('Sin malla');
   root.position.sub(center);
