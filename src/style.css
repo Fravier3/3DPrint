@@ -2,3 +2,4 @@
 .viewer>img{max-width:100%;max-height:320px;object-fit:contain;border-radius:10px}
 #notice:not([hidden]){position:fixed;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px))}
 body:has(#update:not([hidden])) #notice:not([hidden]){bottom:max(75px,calc(env(safe-area-inset-bottom) + 65px))}
+.viewer canvas{cursor:grab}.viewer canvas:active{cursor:grabbing}
