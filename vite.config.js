@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
-import { cleanCatalog } from './src/catalog.js';
+import { catalogs, cleanCatalog } from './src/catalog.js';
 
 const records = JSON.parse(readFileSync(new URL('./public/catalog.json', import.meta.url), 'utf8'));
 const inventory = cleanCatalog(records, { bundled: true });
@@ -12,7 +12,12 @@ function escapeHtml(text) {
 
 function catalogCard(row) {
   const photo = row.photo ? `<img loading="lazy" src="${escapeHtml(row.photo)}" alt="">` : '';
-  return `<article class="card"><a class="open" href="${escapeHtml(row.source)}"><span class="card-art">${photo}<span class="badge">${escapeHtml(row.category)}</span></span><span class="card-copy"><strong>${escapeHtml(row.name)}</strong><span class="desc">${escapeHtml(row.summary)}</span></span></a></article>`;
+  const actions = row.download?.files || [row.download?.url || row.source];
+  const links = actions.map((url, index) => {
+    const label = row.download?.files ? 'Descargar pieza ' + (index + 1) : row.download ? 'Descargar ' + (row.download.method === 'archive' ? 'ZIP' : row.download.format) : 'Ver en ' + row.platform;
+    return `<a class="card-download" href="${escapeHtml(url)}">${escapeHtml(label)}</a>`;
+  });
+  return `<article class="card"><a class="open" href="${escapeHtml(row.source)}"><span class="card-art">${photo}<span class="badge">${escapeHtml(row.category)}</span></span><span class="card-copy"><strong>${escapeHtml(row.name)}</strong><span class="desc">${escapeHtml(row.summary)}</span></span></a><div class="card-actions">${links.join(' ')}</div></article>`;
 }
 
 export default defineConfig(({ command }) => ({
@@ -23,6 +28,7 @@ export default defineConfig(({ command }) => ({
     name: 'initial-catalog',
     transformIndexHtml(html) {
       return html.replace('<!-- initial catalog -->', () => inventory.map(catalogCard).join('\n'))
+        .replace('<!-- initial directories -->', () => catalogs.map(c => `<a class="directory-link ${c.color}" href="${escapeHtml(c.url)}"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.description)}</span></a>`).join(''))
         .replace('<!-- initial count -->', inventory.length + ' diseños');
     },
   }],

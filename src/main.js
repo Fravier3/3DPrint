@@ -137,11 +137,13 @@ for (const [value, label] of catalogFilters) {
  };
  filters.append(button);
 }
+const directoryLinks = document.createDocumentFragment();
 for (const catalog of catalogs) {
  const anchor = link('', catalog.url, 'directory-link ' + catalog.color);
  anchor.append(el('strong', null, catalog.name), el('span', null, catalog.description));
- $('directory-grid').append(anchor);
+ directoryLinks.append(anchor);
 }
+$('directory-grid').replaceChildren(directoryLinks);
 const featured = $('featured');
 function renderFeature() {
  const picks = ['robot-sebas', 'planetary-gear-coaster', 'mini-octopus'];
