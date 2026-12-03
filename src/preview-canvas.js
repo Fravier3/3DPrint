@@ -5,10 +5,14 @@ export function canvasViewer(host,geometry){
  canvas.tabIndex=0;
  canvas.setAttribute('aria-label','Visor de pieza 3D: arrastra o usa las flechas para girar. Usa + y − para acercar.');
  const positions=geometry.attributes.position.array,count=Math.floor(positions.length/9);
- const step=Math.max(1,Math.ceil(count/4500)),triangles=[];
+ const step=count<=50000 ? 1 : Math.ceil(count/50000),triangles=[];
+ const vertexColors=geometry.attributes.color;
  geometry.computeBoundingBox();const b=geometry.boundingBox, center=b.min.clone().add(b.max).multiplyScalar(.5), span=Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z);
  if(!Number.isFinite(span)||span<=0)throw Error('Sin malla');
- for(let t=0;t<count;t+=step){let face=[];for(let i=t*9;i<t*9+9;i+=3)face.push([(positions[i]-center.x)/span,(positions[i+2]-center.z)/span,-(positions[i+1]-center.y)/span]);if(face.flat().every(Number.isFinite))triangles.push(face)}
+ for(let t=0;t<count;t+=step){let face=[];for(let i=t*9;i<t*9+9;i+=3)face.push([(positions[i]-center.x)/span,(positions[i+2]-center.z)/span,-(positions[i+1]-center.y)/span]);if(face.flat().every(Number.isFinite)){
+   if(vertexColors)face.rgb=Array.from(vertexColors.array.slice(t*9,t*9+3),v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));
+   triangles.push(face);
+  }}
  if(!triangles.length)throw Error('Sin caras');
  let angle=.76,elevation=-.57,scale=1,frame=0,W=0,H=0;const fingers=new Map();const colors=['#395f47','#4d7756','#659766','#86b472','#a6cf80','#c9ee92','#e2f7ae'];
  function render(){
@@ -17,11 +21,17 @@ export function canvasViewer(host,geometry){
   ctx.fillStyle='#426050';for(let y=12;y<H;y+=18)for(let x=12;x<W;x+=18)ctx.fillRect(x,y,1.1,1.1);
   const a=Math.cos(angle),s=Math.sin(angle),b=Math.cos(elevation),q=Math.sin(elevation), zoom=Math.min(W,H)*.66*scale;
   function project([x,y,z]){const u=a*x+s*z,v=-s*x+a*z,d=q*y+b*v, f=zoom/(1+d*.22);return [W/2+u*f,H/2-(b*y-q*v)*f,d]}
-  const drawn=triangles.map(t=>{const p=t.map(project),[i,j,k]=p;return {p,z:(i[2]+j[2]+k[2])/3}});
+  const drawn=triangles.map(t=>{const p=t.map(project),[i,j,k]=p;return {p,rgb:t.rgb,z:(i[2]+j[2]+k[2])/3}});
   drawn.sort((a,b)=>b.z-a.z);
-  for(const {p,z} of drawn){const [i,j,k]=p;const area=(j[0]-i[0])*(k[1]-i[1])-(j[1]-i[1])*(k[0]-i[0]);if(Math.abs(area)<.02)continue;
+  for(const {p,z,rgb} of drawn){const [i,j,k]=p;const area=(j[0]-i[0])*(k[1]-i[1])-(j[1]-i[1])*(k[0]-i[0]);if(Math.abs(area)<.02)continue;
    ctx.beginPath();ctx.moveTo(i[0],i[1]);ctx.lineTo(j[0],j[1]);ctx.lineTo(k[0],k[1]);ctx.closePath();
-   ctx.fillStyle=colors[Math.max(0,Math.min(6,Math.round(3-z*3+Math.min(2,Math.abs(area)/280))))];ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.45;ctx.stroke();
+   if(rgb){
+    const ux=j[0]-i[0],uy=j[1]-i[1],uz=(j[2]-i[2])*zoom;
+    const vx=k[0]-i[0],vy=k[1]-i[1],vz=(k[2]-i[2])*zoom;
+    const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+    const light=.55+.45*Math.abs((-.35*nx-.5*ny+.79*nz)/(Math.hypot(nx,ny,nz)||1));
+    ctx.fillStyle='rgb('+rgb.map(c=>Math.round(c*light)).join(',')+')';
+   }else ctx.fillStyle=colors[Math.max(0,Math.min(6,Math.round(3-z*3+Math.min(2,Math.abs(area)/280))))];ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.45;ctx.stroke();
   }
  }
  const queue=()=>{if(!frame)frame=requestAnimationFrame(render)};
