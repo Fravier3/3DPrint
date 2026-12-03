@@ -3,21 +3,21 @@
     "id": "llavero-panerito",
     "name": "Panerito · Llavero de pan sobao",
     "category": "Utilidad",
-    "summary": "Dos panes redondeados dentro de una bolsa blanca de cuerpo casi cilíndrico. El logo Panerito está en relieve en el frente y el dorso es blanco y liso.",
+    "summary": "Dos panes redondeados dentro de una bolsa blanca ajustada al contorno de los panes. El logo Panerito está en relieve en el frente y el dorso es blanco y liso.",
     "creator": "Taller de Francisco",
     "source": "https://github.com/Fravier3/3DPrint/tree/main/public/figuras/panerito",
-    "photo": "https://fravier3.github.io/3DPrint/figuras/panerito/Panerito-360.png",
-    "model": "https://fravier3.github.io/3DPrint/figuras/panerito/Panerito-360.stl",
+    "photo": "https://fravier3.github.io/3DPrint/figuras/panerito/Panerito-Sobao.png",
+    "model": "https://fravier3.github.io/3DPrint/figuras/panerito/Panerito-Sobao.stl",
     "published": "2026-12-03",
     "notes": [
-      "77 × 32 × 30,8 mm. Ojal de 4,8 mm.",
+      "77 × 32 × 16,6 mm. Ojal de 4,8 mm.",
       "Orienta el logo hacia arriba. Por la curvatura inferior, revisa los soportes desde la base y el borde de adhesión en Bambu Studio.",
       "El 3MF incluye cuatro partes por color. Asigna los filamentos en Bambu Studio antes de laminar."
     ],
     "download": {
       "method": "file",
       "format": "3MF",
-      "url": "https://fravier3.github.io/3DPrint/figuras/panerito/Panerito-360.3mf"
+      "url": "https://fravier3.github.io/3DPrint/figuras/panerito/Panerito-Sobao.3mf"
     }
   },
   {
