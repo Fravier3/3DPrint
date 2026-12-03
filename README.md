@@ -15,15 +15,14 @@ En un teléfono, los perfiles compatibles se abren en su ficha original de Maker
 
 ## Descargas para Bambu
 
-Cada entrada de `public/catalog.json` y `public.print3d_catalog` requiere `download`, con `format` (`STL`, `3MF` o `STL/3MF`), `url` y `method`:
+Los diseños nuevos de `public/catalog.json` y `public.print3d_catalog` requieren `download` con `format` (`STL`, `3MF` o `STL/3MF`) y uno de estos métodos:
 
-| Método | Destino |
+| Método | Datos requeridos |
 | --- | --- |
-| `file` | Archivo original STL o 3MF en raw.githubusercontent.com. |
-| `archive` | ZIP oficial de GitHub que contiene las piezas imprimibles del proyecto. |
-| `files` | Sección de archivos del modelo en Printables o Thingiverse, ficha del modelo en MakerWorld o Makeronline, o release del autor en GitHub. |
-| `generator` | Generador Gridfinity vinculado a ese proyecto, con exportación STL. |
+| `file` | `url` directa al archivo STL o 3MF en raw.githubusercontent.com o files.printables.com. |
+| `archive` | `url` directa al ZIP del autor en GitHub que contiene las piezas imprimibles. El catálogo incluido también admite el ZIP Gridfinity de la app. |
+| `bundle` | `files`, una lista de 2 a 50 enlaces directos STL o 3MF. El navegador descarga las piezas y las reúne en un ZIP. |
 
-Antes de añadir una ficha, abre el destino y verifica que el autor ofrece el formato indicado. Para un proyecto por piezas, incluye el paquete completo o la sección con todos los archivos. `model` es opcional y se usa para la vista previa de una pieza. El catálogo no muestra entradas sin un destino de descarga reconocido.
+Comprueba que cada enlace devuelve el archivo y que las piezas incluidas forman una variante completa. Un enlace a una ficha de otro sitio no califica como descarga. Las referencias anteriores, marcadas con `reference: true` en el catálogo incluido, siguen accesibles con el botón de su plataforma. `model` es opcional y se usa para la vista previa.
 
-Bambu Studio importa STL y 3MF. Los ZIP se descomprimen primero. Para usar Bambu Handy, abre el modelo de MakerWorld y elige un perfil que ofrezca compatibilidad con tu impresora.
+Bambu Studio importa STL y 3MF. Los ZIP se descomprimen primero. Para usar Bambu Handy, abre el modelo de MakerWorld y elige un perfil compatible con tu impresora.

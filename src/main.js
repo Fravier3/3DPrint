@@ -44,7 +44,7 @@ function card(row){
  const art=artwork(row);
  art.append(el('span','badge',row.category));
  const copy=el('span','card-copy');
- copy.append(el('span','meta',row.platform+' · '+row.download.format),el('strong',null,row.name),el('span','desc',row.summary));
+ copy.append(el('span','meta',row.platform+' · '+(row.download?.format || 'Ficha del autor')),el('strong',null,row.name),el('span','desc',row.summary));
  open.append(art,copy);open.onclick=()=>{clicked=open;openDetail(row)};
  const save=el('button','save',favs.has(row.id)?'♥':'♡');save.type='button';save.setAttribute('aria-pressed',String(favs.has(row.id)));save.setAttribute('aria-label','Favorito: '+row.name);
  save.onclick=()=>{if(favs.has(row.id))favs.delete(row.id);else favs.add(row.id);if(!writeFavorites(storage,favs))showNotice('Tu navegador no pudo guardar los favoritos.');save.textContent=favs.has(row.id)?'♥':'♡';save.setAttribute('aria-pressed',String(favs.has(row.id)));if(tab==='Favoritos'){render();filters.lastElementChild?.focus()}};
@@ -56,55 +56,33 @@ function card(row){
 function render(){const result=filterRows(items,tab,search.value,favs); status.textContent=loading?'Cargando diseños…':result.length+' '+(result.length===1?'diseño':'diseños');if(!loading&&!result.length){grid.replaceChildren(el('p','empty',tab==='Favoritos'?'Todavía no hay favoritos. Toca el corazón de un diseño para guardarlo.':'No hay diseños que coincidan con esta búsqueda.'));return}grid.replaceChildren(...result.map(card))}
 function link(name,url,cls='ghost'){const a=el('a',cls,name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function downloadAction(row, className) {
- const { method, format, url, platform } = row.download;
- const formats = format.replace('/', ' o ');
- if (method === 'generator') return link('Generar y descargar STL', url, className);
- if (method === 'archive') return link('Descargar ZIP con ' + formats, url, className);
- if (method === 'files') {
-  const anchor = link('Descargar ' + formats, url, className);
-  anchor.title = 'Elegir los archivos en ' + platform;
+ const option = row.download;
+ if (!option) return link('Ver en ' + row.platform, row.source, className);
+ if (option.method === 'archive') {
+  const anchor = el('a', className, 'Descargar ZIP');
+  anchor.href = option.url.startsWith('./') ? base + option.url.slice(2) : option.url;
+  anchor.download = '';
   return anchor;
  }
- const button = el('button', className, 'Descargar ' + format);
+
+ const label = option.method === 'bundle' ? 'Descargar ZIP' : 'Descargar ' + option.format;
+ const button = el('button', className, label);
  button.type = 'button';
  button.onclick = async () => {
   button.disabled = true;
-  try { await downloadModel(url); } finally { button.disabled = false; }
+  button.textContent = option.method === 'bundle' ? 'Preparando ZIP…' : 'Descargando…';
+  try {
+   const { saveDownload } = await import('./download.js');
+   await saveDownload(option, row.id);
+   showNotice('Descarga iniciada. Abre los archivos en Bambu Studio.');
+  } catch {
+   showNotice('No se pudo completar la descarga. Inténtalo de nuevo.');
+  } finally {
+   button.disabled = false;
+   button.textContent = label;
+  }
  };
  return button;
-}
-
-async function downloadModel(fileUrl) {
- try {
-  const response = await fetch(fileUrl, { signal: AbortSignal.timeout(20000) });
-  if (!response.ok || !response.body || response.headers.get('Content-Type')?.includes('text/html')) throw new Error();
-  const reader = response.body.getReader();
-  const chunks = [];
-  let size = 0;
-  for (;;) {
-   const { value, done } = await reader.read();
-   if (done) break;
-   size += value.length;
-   if (size > 30 * 1024 * 1024) {
-    await reader.cancel();
-    throw new Error();
-   }
-   chunks.push(value);
-  }
-  if (!size) throw new Error();
-
-  const url = URL.createObjectURL(new Blob(chunks, { type: 'application/octet-stream' }));
-  const anchor = el('a');
-  anchor.href = url;
-  anchor.download = decodeURIComponent(new URL(fileUrl).pathname.split('/').pop());
-  document.body.append(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-  showNotice('Descarga iniciada. Abre el archivo en Bambu Studio.');
- } catch {
-  showNotice('La descarga directa falló. Abre la ficha del autor para obtener el archivo.');
- }
 }
 function closePreview(){preview?.abort();preview=null;dispose?.();dispose=null}
 function openDetail(row){
@@ -115,15 +93,14 @@ function openDetail(row){
  const summary=el('p',null,row.summary+(row.creator?' Autor: '+row.creator+'.':''));
  const facts=el('ul');for(const n of row.notes)facts.append(el('li',null,n));
  const downloadBox = el('section', 'download-box');
- const downloadTitle = el('h3', null, 'Descargar para Bambu Studio');
- const { method, platform } = row.download;
+ const method = row.download?.method;
+ const downloadTitle = el('h3', null, method ? 'Descargar para Bambu Studio' : 'Archivos del autor');
  const instructions = {
   file: 'Abre el archivo en Bambu Studio, selecciona la P2S y lamina el modelo.',
   archive: 'Descomprime el ZIP e importa las piezas en Bambu Studio con el perfil P2S.',
-  files: 'Elige los archivos en ' + platform + ' e impórtalos en Bambu Studio con el perfil P2S. Descomprime el ZIP si el autor agrupa las piezas.',
-  generator: 'Elige el tamaño de la bandeja, genera el STL e impórtalo en Bambu Studio con el perfil P2S.',
+  bundle: 'Descomprime el ZIP e importa las piezas en Bambu Studio con el perfil P2S.',
  };
- downloadBox.append(downloadTitle, el('p', 'download-hint', instructions[method]));
+ downloadBox.append(downloadTitle, el('p', 'download-hint', instructions[method] || 'El autor ofrece los archivos en ' + row.platform + '.'));
  const actions = el('div','dialog-links');
  actions.append(downloadAction(row, 'primary'));
  downloadBox.append(actions);
@@ -142,7 +119,7 @@ function openDetail(row){
  detail.replaceChildren(top, summary, downloadBox);
  if (row.kind === 'STL' || row.photo) detail.append(viewer, tip);
  if (facts.childElementCount) detail.append(facts);
- if (!row.maker) detail.append(original);
+ if (row.download) detail.append(original);
  dialog.showModal();
  close.focus();
 }
@@ -166,7 +143,7 @@ for (const catalog of catalogs) {
 }
 const featured = $('featured');
 function renderFeature() {
- const row = items.find(item => item.id === 'crystal-dragon');
+ const row = items.find(item => item.id === 'mini-octopus');
  if (!row || !featured.hidden) return;
  const caption = featured.querySelector('.feature-caption');
  caption.firstElementChild.textContent = row.name;

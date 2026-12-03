@@ -2,6 +2,7 @@ const categories = ['Utilidad', 'Personajes', 'Animales', 'Decoración', 'Mecán
 
 export const filters = [
   ['Todo', 'Todos'],
+  ['Directas', 'Descarga directa'],
   ['Utilidad', 'Cosas útiles'],
   ...categories.slice(1).map(category => [category, category]),
   ['Novedades', 'Novedades'],
@@ -27,9 +28,8 @@ const sources = new Map([
   ['thangs.com', 'Thangs'],
 ]);
 
-const modelHosts = ['raw.githubusercontent.com'];
+const modelHosts = ['raw.githubusercontent.com', 'files.printables.com'];
 const sourceHosts = [...sources.keys()];
-const downloadHosts = [...sourceHosts, ...modelHosts, 'gridfinity.perplexinglabs.com'];
 const printableFile = /\.(stl|3mf)$/i;
 const photoHosts = [
   ...modelHosts,
@@ -51,45 +51,41 @@ function httpsHost(value, hosts) {
 
 const named = (value, length) => typeof value === 'string' ? value.trim().slice(0, length) : '';
 
-function cleanDownload(value) {
-  if (!value || !['STL', '3MF', 'STL/3MF'].includes(value.format)) return null;
-  const href = httpsHost(value.url, downloadHosts);
+function cleanFile(value) {
+  const href = httpsHost(value, modelHosts);
   if (!href) return null;
-  const { hostname, pathname } = new URL(href);
-  const platform = sources.get(hostname) || 'GitHub';
-  switch (value.method) {
-    case 'file': {
-      const extension = pathname.match(printableFile)?.[1];
-      if (!modelHosts.includes(hostname) || extension?.toUpperCase() !== value.format) return null;
-      break;
-    }
-    case 'archive':
-      if (hostname !== 'github.com' || !/^\/[^/]+\/[^/]+\/(?:archive\/refs\/(?:heads|tags)\/.+|releases\/download\/[^/]+\/[^/]+)\.zip$/i.test(pathname)) return null;
-      break;
-    case 'files':
-      if (!isFilesPage(platform, pathname)) return null;
-      break;
-    case 'generator':
-      if (hostname !== 'gridfinity.perplexinglabs.com' || !/^\/pr\/gridfinity-rebuilt\/\d+\/\d+\/?$/.test(pathname) || value.format !== 'STL') return null;
-      break;
-    default:
-      return null;
-  }
-  return { method: value.method, format: value.format, url: href, platform };
+  const { hostname, pathname, search, hash } = new URL(href);
+  const format = pathname.match(printableFile)?.[1].toUpperCase();
+  if (!format || search || hash) return null;
+  if (hostname === 'files.printables.com' && !pathname.startsWith('/media/prints/')) return null;
+  return { url: href, format };
 }
 
-function isFilesPage(platform, path) {
-  switch (platform) {
-    case 'Printables': return /^\/model\/\d+(?:-[^/]+)?\/files\/?$/.test(path);
-    case 'Thingiverse': return /^\/thing:\d+\/files\/?$/.test(path);
-    case 'MakerWorld': return /^\/(?:[a-z]{2}\/)?models\/\d+(?:-[^/]+)?\/?$/.test(path);
-    case 'Makeronline': return /^\/en\/model\/[^/]+\/\d+\.html$/.test(path);
-    case 'GitHub': return /^\/[^/]+\/[^/]+\/releases\/tag\/.+/.test(path);
-    default: return false;
+function cleanDownload(value, bundled) {
+  if (!value || !['STL', '3MF', 'STL/3MF'].includes(value.format)) return null;
+  const { method, format } = value;
+  if (method === 'file') {
+    const file = cleanFile(value.url);
+    return file?.format === format ? { method, ...file } : null;
   }
+  if (method === 'bundle') {
+    if (!Array.isArray(value.files) || value.files.length < 2 || value.files.length > 50) return null;
+    const files = value.files.map(cleanFile);
+    if (files.some(file => !file || !format.split('/').includes(file.format))) return null;
+    if (new Set(files.map(file => file.url)).size !== files.length) return null;
+    return { method, format, files: files.map(file => file.url) };
+  }
+  if (method !== 'archive') return null;
+  if (bundled && value.url === './downloads/gridfinity-p2s.zip') return { method, format, url: value.url };
+  const href = httpsHost(value.url, ['github.com']);
+  if (!href) return null;
+  const { pathname, search, hash } = new URL(href);
+  return !search && !hash && /^\/[^/]+\/[^/]+\/(?:archive\/refs\/(?:heads|tags)\/.+|releases\/download\/[^/]+\/[^/]+)\.zip$/i.test(pathname)
+    ? { method, format, url: href }
+    : null;
 }
 
-export function cleanCatalog(raw) {
+export function cleanCatalog(raw, { bundled = false } = {}) {
   if (!Array.isArray(raw)) return [];
   const seen = new Set();
   return raw.slice(0, 500).flatMap(row => {
@@ -99,10 +95,10 @@ export function cleanCatalog(raw) {
     const source = httpsHost(row.source, sourceHosts);
     if (!/^[a-z0-9-]+$/.test(id) || !name || !source || seen.has(id)) return [];
 
-    const download = cleanDownload(row.download);
-    if (!download) return [];
+    const download = cleanDownload(row.download, bundled);
+    if (!download && !(bundled && row.reference === true)) return [];
     const platform = sources.get(new URL(source).hostname);
-    const model = httpsHost(row.model, modelHosts) || (download.method === 'file' ? download.url : '');
+    const model = httpsHost(row.model, modelHosts) || (download?.method === 'file' ? download.url : '');
     const extension = model ? new URL(model).pathname.match(printableFile)?.[1] : '';
     const kind = extension?.toUpperCase() || '';
     const notes = Array.isArray(row.notes) ? row.notes.slice(0, 5).map(note => named(note, 185)).filter(Boolean) : [];
@@ -127,10 +123,11 @@ export function filterRows(rows, tab, query, favorites, now = Date.now()) {
   const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
   const today = Date.parse(new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Puerto_Rico' }) + 'T00:00:00Z');
   return rows.filter(row => {
+    if (tab === 'Directas' && !row.download) return false;
     if (tab === 'Favoritos' && !favorites.has(row.id)) return false;
     if (tab === 'Novedades' && !(Date.parse(row.published) >= today - 14 * 86400000 && Date.parse(row.published) <= today)) return false;
     if (categories.includes(tab) && row.category !== tab) return false;
-    const text = normalize([row.name, row.creator, row.category, row.summary, row.download.format, row.platform, ...row.notes].join(' '));
+    const text = normalize([row.name, row.creator, row.category, row.summary, row.download?.format, row.platform, ...row.notes].join(' '));
     return terms.every(term => text.includes(term));
   });
 }
@@ -155,7 +152,7 @@ export function writeFavorites(storage, favorites) {
 
 export async function getCatalog(base, showIncluded) {
   const options = { signal: AbortSignal.timeout(5500) };
-  const included = fetch(base + 'catalog.json', options).then(response => response.ok ? response.json() : []).then(cleanCatalog).catch(() => []);
+  const included = fetch(base + 'catalog.json', options).then(response => response.ok ? response.json() : []).then(rows => cleanCatalog(rows, { bundled: true })).catch(() => []);
   if (showIncluded) void included.then(showIncluded);
   try {
     const config = await fetch(base + 'db.json', options).then(response => response.ok ? response.json() : null);

@@ -1,5 +1,203 @@
 [
   {
+    "id": "desk-phone-stand",
+    "name": "Soporte de escritorio para celular",
+    "category": "Utilidad",
+    "creator": "drgerg",
+    "summary": "Soporte de tres piezas con una barra para sostener el teléfono orientado hacia ti.",
+    "source": "https://github.com/drgerg/3D-Print-Phone-Stand",
+    "published": "2026-12-02",
+    "download": {
+      "method": "bundle",
+      "format": "STL",
+      "files": [
+        "https://raw.githubusercontent.com/drgerg/3D-Print-Phone-Stand/master/SKP_STL/cellPhoneStandBase.stl",
+        "https://raw.githubusercontent.com/drgerg/3D-Print-Phone-Stand/master/SKP_STL/cellPhoneStandCrossbar.stl",
+        "https://raw.githubusercontent.com/drgerg/3D-Print-Phone-Stand/master/SKP_STL/cellPhoneStandUpright.stl"
+      ]
+    },
+    "photo": "https://raw.githubusercontent.com/drgerg/3D-Print-Phone-Stand/master/Pics/Scaled_standPic.jpg",
+    "photoKind": "Foto publicada",
+    "notes": [
+      "Prueba el espacio con tu celular y su funda."
+    ],
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "desk-headphone-hook",
+    "name": "Gancho para audífonos",
+    "category": "Utilidad",
+    "creator": "Hassan Kanj",
+    "summary": "Colgador compacto para aprovechar el borde del escritorio.",
+    "source": "https://github.com/HassanKanj/headphone-holder",
+    "published": "2026-12-02",
+    "download": {
+      "method": "file",
+      "format": "STL",
+      "url": "https://raw.githubusercontent.com/HassanKanj/headphone-holder/main/headphone-holder-v1.stl"
+    },
+    "photo": "https://raw.githubusercontent.com/HassanKanj/headphone-holder/main/documentation/images/1.jpg",
+    "photoKind": "Foto publicada"
+  },
+  {
+    "id": "mona-octocat",
+    "name": "Mona la Octocat",
+    "category": "Personajes",
+    "creator": "Martin Woodward",
+    "summary": "Mascota de GitHub en una versión monocromática para abrir como proyecto en Bambu Studio.",
+    "source": "https://github.com/martinwoodward/octoprints",
+    "published": "2026-12-02",
+    "download": {
+      "method": "file",
+      "format": "3MF",
+      "url": "https://raw.githubusercontent.com/martinwoodward/octoprints/main/models/mona/mona_monocolor.3mf"
+    },
+    "model": "https://raw.githubusercontent.com/martinwoodward/octoprints/main/models/mona/mona.stl"
+  },
+  {
+    "id": "funny-flexi-octopus",
+    "name": "Pulpo flexible de DrLex",
+    "category": "Animales",
+    "creator": "DrLex",
+    "summary": "Pulpo con tentáculos articulados, diseñado para imprimirse en una sola pieza.",
+    "source": "https://github.com/DrLex0/print3d-funny-flexi-octopus",
+    "published": "2026-12-02",
+    "download": {
+      "method": "file",
+      "format": "STL",
+      "url": "https://raw.githubusercontent.com/DrLex0/print3d-funny-flexi-octopus/master/Funny_flexi_octopus.stl"
+    },
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3d-funny-flexi-octopus/master/images/photo1.jpg",
+    "photoKind": "Foto publicada",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "toothpaste-squeezer",
+    "name": "Exprimidor de pasta dental",
+    "category": "Utilidad",
+    "creator": "Makers Making Change",
+    "summary": "Ayuda a sacar la pasta de un tubo aplicando presión sobre el extremo cerrado.",
+    "source": "https://github.com/makersmakingchange/toothpaste-squeezer",
+    "published": "2026-12-02",
+    "download": {
+      "method": "file",
+      "format": "STL",
+      "url": "https://raw.githubusercontent.com/makersmakingchange/toothpaste-squeezer/main/Build_Files/3D_Printing_Files/toothpaste_squeezer.stl"
+    },
+    "photo": "https://raw.githubusercontent.com/makersmakingchange/toothpaste-squeezer/main/Photos/Toothpaste_Squeezer_Green.jpg",
+    "photoKind": "Foto publicada"
+  },
+  {
+    "id": "ducky-mascot",
+    "name": "Patito Ducky",
+    "category": "Animales",
+    "creator": "Martin Woodward",
+    "summary": "Figura de un patito de escritorio para imprimir en un color.",
+    "source": "https://github.com/martinwoodward/octoprints",
+    "published": "2026-12-02",
+    "download": {
+      "method": "file",
+      "format": "3MF",
+      "url": "https://raw.githubusercontent.com/martinwoodward/octoprints/main/models/ducky/ducky_monocolor.3mf"
+    },
+    "model": "https://raw.githubusercontent.com/martinwoodward/octoprints/main/models/ducky/ducky.stl"
+  },
+  {
+    "id": "bag-sealer-100",
+    "name": "Sellador de bolsas de 100 mm",
+    "category": "Utilidad",
+    "creator": "DrLex",
+    "summary": "Clip de 100 mm para cerrar paquetes abiertos.",
+    "source": "https://github.com/DrLex0/print3d-bag-sealer",
+    "published": "2026-12-02",
+    "download": {
+      "method": "file",
+      "format": "STL",
+      "url": "https://raw.githubusercontent.com/DrLex0/print3d-bag-sealer/master/examples/BagSealer-gap0_9-100mm.stl"
+    },
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3d-bag-sealer/master/images/sealer1.jpg",
+    "photoKind": "Foto publicada",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "desk-pen-butler",
+    "name": "Organizador de cuatro bolígrafos",
+    "category": "Utilidad",
+    "creator": "DrLex",
+    "summary": "Base y módulo para organizar cuatro bolígrafos sobre el escritorio.",
+    "source": "https://github.com/DrLex0/print3d-customizable-pen-butler",
+    "published": "2026-12-02",
+    "download": {
+      "method": "bundle",
+      "format": "STL",
+      "files": [
+        "https://raw.githubusercontent.com/DrLex0/print3d-customizable-pen-butler/master/ExampleModels/PenButller-desk-base-4.stl",
+        "https://raw.githubusercontent.com/DrLex0/print3d-customizable-pen-butler/master/ExampleModels/PenButller-desk-holder-4.stl"
+      ]
+    },
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3d-customizable-pen-butler/master/images/photo1.jpg",
+    "photoKind": "Foto publicada",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "copilot-mascot",
+    "name": "Robot Copilot",
+    "category": "Personajes",
+    "creator": "Martin Woodward",
+    "summary": "Figura de escritorio con casco, en un proyecto 3MF monocromático.",
+    "source": "https://github.com/martinwoodward/octoprints",
+    "published": "2026-12-02",
+    "download": {
+      "method": "file",
+      "format": "3MF",
+      "url": "https://raw.githubusercontent.com/martinwoodward/octoprints/main/models/copilot/copilot_monocolor.3mf"
+    },
+    "model": "https://raw.githubusercontent.com/martinwoodward/octoprints/main/models/copilot/copilot.stl"
+  },
+  {
+    "id": "mini-print-in-place-clamp",
+    "name": "Mini prensa de una pieza",
+    "category": "Mecánica",
+    "creator": "DrLex",
+    "summary": "Prensa compacta con partes móviles impresas juntas.",
+    "source": "https://github.com/DrLex0/print3d-mini-clamp",
+    "published": "2026-12-02",
+    "download": {
+      "method": "file",
+      "format": "STL",
+      "url": "https://raw.githubusercontent.com/DrLex0/print3d-mini-clamp/master/MiniClamp-PrintInPlace-symmetric-xtraTol.stl"
+    },
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3d-mini-clamp/master/images/photo1.jpg",
+    "photoKind": "Foto publicada",
+    "notes": [
+      "Variante con tolerancia adicional. Libera el mecanismo después de enfriar la pieza."
+    ],
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "hinged-earbuds-case",
+    "name": "Estuche con bisagra para audífonos",
+    "category": "Utilidad",
+    "creator": "DrLex",
+    "summary": "Estuche compacto con tapa lisa para guardar audífonos de cable.",
+    "source": "https://github.com/DrLex0/print3D-hinged-earphones-case",
+    "published": "2026-12-02",
+    "download": {
+      "method": "bundle",
+      "format": "STL",
+      "files": [
+        "https://raw.githubusercontent.com/DrLex0/print3D-hinged-earphones-case/master/models1-regular/Hinged_EP_Case-box.stl",
+        "https://raw.githubusercontent.com/DrLex0/print3D-hinged-earphones-case/master/models1-regular/Hinged_EP_Case-lid-plain.stl"
+      ]
+    },
+    "photo": "https://raw.githubusercontent.com/DrLex0/print3D-hinged-earphones-case/master/images/case1.jpg",
+    "photoKind": "Foto publicada",
+    "notes": [
+      "Descarga la caja y la tapa. Consulta el montaje de la bisagra en el repositorio del autor."
+    ],
+    "license": "CC BY 4.0"
+  },
+  {
     "id": "crystal-dragon",
     "name": "Dragón de cristal",
     "category": "Animales",
@@ -11,11 +209,7 @@
     "notes": [
       "Revisa las variantes y el perfil disponible para tu impresora en MakerWorld."
     ],
-    "download": {
-      "method": "files",
-      "format": "STL/3MF",
-      "url": "https://makerworld.com/en/models/55289"
-    }
+    "reference": true
   },
   {
     "id": "rugged-box",
@@ -26,13 +220,19 @@
     "creator": "Whity",
     "published": "2026-12-02",
     "notes": [
+      "El ZIP trae cuerpo, tapa, cierre y junta del tamaño 120 × 70 × 40 mm.",
       "La ficha incluye variantes y archivos paramétricos para ajustar el tamaño."
     ],
     "photo": "https://media.printables.com/media/prints/258431/images/2362183_fd1aff76-7db1-4c13-9908-66b64e2ff041/rugged-box-parametric-01.png",
     "download": {
-      "method": "files",
+      "method": "bundle",
       "format": "STL",
-      "url": "https://www.printables.com/model/258431-rugged-box-parametric/files"
+      "files": [
+        "https://files.printables.com/media/prints/258431/stls/2362187_1f17ab7d-f438-40c1-ba2d-19d44706b892/rugged-box-box-120x70x40.stl",
+        "https://files.printables.com/media/prints/258431/stls/2362192_2292da37-c838-4bf6-bc68-cad0d0e1afa3/rugged-box-lid-120x70x40.stl",
+        "https://files.printables.com/media/prints/258431/stls/2317426_1d3e08cd-a3af-4c4d-b0b5-48b9087d0a48/rugged-box-latch-120x70x40.stl",
+        "https://files.printables.com/media/prints/258431/stls/2317728_931ff96c-a908-4a84-b2f8-9e6c05f428a4/rugged-box-seal-120x70x40.stl"
+      ]
     }
   },
   {
@@ -45,13 +245,17 @@
     "published": "2026-12-02",
     "license": "CC BY 4.0",
     "notes": [
+      "El ZIP trae los proyectos 3MF del armazón y la armadura. Selecciona el perfil P2S en Studio.",
       "Imprime las piezas por separado y sigue la guía de ensamblaje."
     ],
     "photo": "https://media.printables.com/media/prints/981111/images/7608415_5e574d64-9213-459b-9de4-6aa2f00f1884_d36b0ddc-c7d9-4446-9cae-7d8fdd970e08/rainbow-text.jpg",
     "download": {
-      "method": "files",
-      "format": "STL",
-      "url": "https://www.printables.com/model/981111-dummy-13-version-10/files"
+      "method": "bundle",
+      "format": "3MF",
+      "files": [
+        "https://files.printables.com/media/prints/981111/stls/7608565_483c58e1-ffb9-4196-9bea-24921a17b311_64cfc281-21fa-40ff-b353-ce6dab184e62/all-armor-parts.3mf",
+        "https://files.printables.com/media/prints/981111/stls/7670479_295f53e3-4856-4cbc-9b8d-d2334a08e0a2_e04d506a-099d-471a-8de1-327be80830ef/all-frame-parts.3mf"
+      ]
     }
   },
   {
@@ -85,11 +289,7 @@
     "notes": [
       "Comprueba el ancho del teléfono con su funda y revisa las piezas de montaje."
     ],
-    "download": {
-      "method": "files",
-      "format": "STL",
-      "url": "https://www.thingiverse.com/thing:3681512/files"
-    }
+    "reference": true
   },
   {
     "id": "gridfinity",
@@ -101,12 +301,12 @@
     "published": "2026-12-02",
     "photo": "https://raw.githubusercontent.com/kennetek/gridfinity-rebuilt-openscad/main/docs/images/slicer_bin.png",
     "notes": [
-      "Puedes usar los archivos OpenSCAD para generar bandejas a la medida."
+      "El ZIP incluye una bandeja 1 × 1 y una base 2 × 2."
     ],
     "download": {
-      "method": "generator",
+      "method": "archive",
       "format": "STL",
-      "url": "https://gridfinity.perplexinglabs.com/pr/gridfinity-rebuilt/0/0"
+      "url": "./downloads/gridfinity-p2s.zip"
     }
   },
   {
@@ -119,10 +319,16 @@
     "published": "2026-12-02",
     "photo": "https://media.printables.com/media/prints/152592/images/1442410_b64ad22a-1849-42fe-b6ad-f3227f4bb652/resize_img_5848.jpg",
     "download": {
-      "method": "files",
+      "method": "bundle",
       "format": "STL",
-      "url": "https://www.printables.com/model/152592-honeycomb-storage-wall/files"
-    }
+      "files": [
+        "https://files.printables.com/media/prints/152592/stls/4280692_29964694-e13e-46db-bd52-9cab35b5c25f/wall-honeycomb-bambu-211x248-fixed.stl",
+        "https://files.printables.com/media/prints/152592/stls/4280717_d3c52a94-5c6c-42e8-ad8f-eb02bb0fb508/wall-honeycomb-106x89-fixed.stl"
+      ]
+    },
+    "notes": [
+      "El ZIP trae los paneles de 211 × 248 mm y 106 × 89 mm."
+    ]
   },
   {
     "id": "mini-octopus",
@@ -134,9 +340,9 @@
     "published": "2026-12-02",
     "photo": "https://media.printables.com/media/prints/178035/images/1667589_5eb7891e-0a97-41fd-a9bb-7cc6b828a244/79ce327ccf19c444d662164138038e4b_display_large_17.jpg",
     "download": {
-      "method": "files",
+      "method": "file",
       "format": "STL",
-      "url": "https://www.printables.com/model/178035-cute-mini-octopus/files"
+      "url": "https://files.printables.com/media/prints/178035/stls/2029294_809ace3b-997c-4430-9635-cf6f3e79f005/octopus_v6.stl"
     }
   },
   {
@@ -148,13 +354,20 @@
     "creator": "soozafone",
     "published": "2026-12-02",
     "notes": [
+      "El ZIP trae armazón, manos, cubierta, accesorios y base en STL.",
       "Consulta la lista de piezas y las instrucciones del autor antes de imprimir."
     ],
     "photo": "https://media.printables.com/media/prints/148367/images/1395959_27136944-1d13-4161-b560-6469b7a9eb61/05.jpg",
     "download": {
-      "method": "files",
+      "method": "bundle",
       "format": "STL",
-      "url": "https://www.printables.com/model/148367-lucky-13-printable-jointed-figure/files"
+      "files": [
+        "https://files.printables.com/media/prints/148367/stls/1399935_5c4399d5-ff61-4958-8cdf-14739ba7941c/a1-armature.stl",
+        "https://files.printables.com/media/prints/148367/stls/1395952_770d96bb-cb54-47d5-8774-5df7b9becbd5/a2-hands.stl",
+        "https://files.printables.com/media/prints/148367/stls/1399936_09c55f5d-37bc-4101-a552-90cbc2fc4c8c/b-skin.stl",
+        "https://files.printables.com/media/prints/148367/stls/1395952_770d96bb-cb54-47d5-8774-5df7b9becbd5/c-accessories.stl",
+        "https://files.printables.com/media/prints/148367/stls/1395952_770d96bb-cb54-47d5-8774-5df7b9becbd5/d-display-base.stl"
+      ]
     }
   },
   {
@@ -170,9 +383,9 @@
     ],
     "photo": "https://media.printables.com/media/prints/494859/images/4031337_ff006e4c-c641-4a78-a4c3-5c1420bb061c/photo_2023-05-31_10-53-24.jpg",
     "download": {
-      "method": "files",
+      "method": "file",
       "format": "STL",
-      "url": "https://www.printables.com/model/494859-honeycomb-wall-usb-cable-holder/files"
+      "url": "https://files.printables.com/media/prints/494859/stls/4031329_855f001a-655d-497c-bc8c-18ea388f5fd7/honeycomb_wall_usb_cable_holder.stl"
     }
   },
   {
@@ -188,9 +401,9 @@
     ],
     "photo": "https://media.printables.com/media/prints/f26540cb-30aa-4b0e-b3fc-455f9d89523a/images/14612414_2c31af7e-d097-4821-9841-60dc93efe222_9b7def8f-5745-4e7a-95f6-bfd94dad788a/01-hero.png",
     "download": {
-      "method": "files",
+      "method": "file",
       "format": "STL",
-      "url": "https://www.printables.com/model/1928868-desk-edge-cable-clip-set-6-sizes-adhesive/files"
+      "url": "https://files.printables.com/media/prints/304bb79d-b07e-4194-a51f-fb36aca1ec05/stls/14612413_0b918cf1-b54c-4a54-92b6-19896492b878_c4e4b949-cce7-4d75-8942-a5a97d4cad33/cable-clip-family.stl"
     }
   },
   {
@@ -202,13 +415,17 @@
     "creator": "3Dean",
     "published": "2026-12-02",
     "notes": [
+      "El ZIP trae la maceta y el recipiente exterior.",
       "Comprueba que el depósito retenga el agua antes de usarlo dentro de casa."
     ],
     "photo": "https://media.printables.com/media/prints/d1320266-97f7-418e-9aaf-164c541ed854/images/11742032_1e86cd73-ccf2-4cbb-9d1d-7145d50ace67_b2fc2155-4cf2-4c26-9407-22513da52828/image_2026-01-15_221721616.png",
     "download": {
-      "method": "files",
+      "method": "bundle",
       "format": "STL",
-      "url": "https://www.printables.com/model/1557962-self-watering-planter-pot/files"
+      "files": [
+        "https://files.printables.com/media/prints/1d7a07b5-c3d6-4b09-b829-20e027f445fe/stls/11741998_0a3b5790-9855-47ab-b15b-53ab0388878e_d7a16976-2575-4c40-819e-10bdee9ce675/planter-v1.stl",
+        "https://files.printables.com/media/prints/1c8f1043-d0fe-49cf-9907-a234454c7b7b/stls/11742045_094e4010-190b-4e34-906a-d284c6b51ee3_14686c3a-88af-4654-9fea-4bcaf85c02d2/blank-slate-outer.stl"
+      ]
     }
   },
   {
@@ -222,11 +439,7 @@
     "notes": [
       "La medida se configura en MakerWorld."
     ],
-    "download": {
-      "method": "files",
-      "format": "STL/3MF",
-      "url": "https://makerworld.com/en/models/3392583"
-    }
+    "reference": true
   },
   {
     "id": "transformable-robot",
@@ -237,11 +450,7 @@
     "creator": "mocodroid",
     "published": "2026-12-02",
     "photo": "https://makerworld.bblmw.com/makerworld/model/USa5fe685ad8de68/design/2023-09-26_s93f7e86nrk9.jpg",
-    "download": {
-      "method": "files",
-      "format": "STL/3MF",
-      "url": "https://makerworld.com/en/models/21960"
-    }
+    "reference": true
   },
   {
     "id": "capybara-flexi",
@@ -256,11 +465,7 @@
       "En Makeronline, toca Download para obtener el archivo Capybara Mini.3mf.",
       "Si el proyecto usa otra impresora, importa solo la geometría en Bambu Studio y selecciona P2S."
     ],
-    "download": {
-      "method": "files",
-      "format": "3MF",
-      "url": "https://www.makeronline.com/en/model/Capybara%20Cute%20Print%20In%20Place%20Mini/313713.html"
-    }
+    "reference": true
   },
   {
     "id": "benchy",
@@ -290,13 +495,14 @@
     "license": "MIT",
     "published": "2026-12-03",
     "notes": [
+      "El ZIP contiene la manivela de una etapa. El autor ofrece más módulos en su repositorio.",
       "La vista 3D muestra el brazo de una manivela.",
       "Consulta la lista de piezas del módulo que quieras montar."
     ],
     "download": {
-      "method": "files",
-      "format": "STL/3MF",
-      "url": "https://github.com/gearfinity/gearfinity/releases/tag/bundles-v1"
+      "method": "archive",
+      "format": "STL",
+      "url": "https://github.com/gearfinity/gearfinity/releases/download/bundles-v1/crank_1-stage_print.zip"
     }
   },
   {
@@ -347,19 +553,60 @@
     "creator": "MrBunsy",
     "category": "Decoración",
     "summary": "Una colección de relojes mecánicos con diseños, fotos y guías de montaje.",
-    "source": "https://github.com/MrBunsy/3DPrintedClocks",
+    "source": "https://www.printables.com/model/153792-pendulum-clock",
     "photo": "https://raw.githubusercontent.com/MrBunsy/3DPrintedClocks/refs/heads/master/images/clock_07_photo_small.jpg",
     "photoKind": "Foto publicada",
     "license": "CERN-OHL-S-2.0",
     "published": "2026-12-03",
     "notes": [
-      "La descarga abre los archivos STL de la versión W32.1 del autor.",
+      "El ZIP reúne los STL del reloj de péndulo versión 07 de MrBunsy.",
       "Algunos diseños requieren rodamientos, tornillería o pesas."
     ],
     "download": {
-      "method": "files",
+      "method": "bundle",
       "format": "STL",
-      "url": "https://github.com/MrBunsy/3DPrintedClocks/releases/tag/W32.1_with_key"
+      "files": [
+        "https://files.printables.com/media/prints/153792/stls/1444323_2ba2dbb4-9f81-4519-af0c-ca597238e861/wall_clock_07.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444328_86fd2fb0-a46d-4900-aedc-18e32930b2b2/wall_clock_07_motion_cannon_pinion.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444334_a37390f7-8ad0-48b6-88b0-91a6c678081f/wall_clock_07_minute_hand_outline.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444336_50741552-c958-4ca8-aae4-4c592f2cf063/wall_clock_07_weight.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444335_5186328b-5e43-4f84-8f0a-fd9aa56bb537/wall_clock_07_weight_ring.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444337_5b016a3b-400d-48f3-8e9c-08f17312a1e4/wall_clock_07_second_hand_outline.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444338_dffae3c1-b87c-4e7e-80ee-ca39e7418483/wall_clock_07_arbour_0_bottom_extension.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444332_6ac87b20-3c53-4fc8-aa76-c79e2e4bca24/wall_clock_07_motion_arbour.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444339_6ef64dcf-5cc8-4b81-96f4-a85e3f689488/wall_clock_07_hour_hand.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444331_fd448fec-574b-40f7-ac83-88f535b65281/wall_clock_07_wheel_2.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444330_ee0a08d1-f979-416b-914a-2ca1272860a8/wall_clock_07_wheel_1.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444343_531ad73a-85b7-48de-91b4-e9735108b3a6/wall_clock_07_pendulum_for_rod.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444347_91422c64-cec6-487c-bf10-5f048b71d874/wall_clock_07_bob_lid.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444333_b9b84fc0-6d9e-49eb-8725-6b35242ead08/wall_clock_07_wheel_0.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444348_c528258e-c2de-4311-a768-34b792c0677b/wall_clock_07_weight_lid.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444346_2436e0dd-84a3-49cb-85c3-2a973eaf66b6/wall_clock_07_arbour_1_top_extension.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444350_f94d0a88-ddcf-4da3-8184-0e4110cd3b13/wall_clock_07_arbour_3_bottom_extension.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444351_84bed503-18df-4079-989d-eaf72c23709a/wall_clock_07_arbour_2_top_extension.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444345_a0aa2113-0fb9-4b5d-9282-29a95509a7c3/wall_clock_07_bob.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444349_9d546e73-0077-4229-9caf-324c7021658b/wall_clock_07_front_plate.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444352_32a1c915-c6cc-48ce-899c-4744fb392127/wall_clock_07_pendulum_hand_avoider.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444354_72271890-1829-4d01-964d-f1a38c33a3f9/wall_clock_07_anchor.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444356_85c2ce8b-9007-46fe-89df-ae693bf2ba44/wall_clock_07_arbour_3_top_extension.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444355_d42f7a90-6795-48dc-8ad5-d7d5e43d94b5/wall_clock_07_arbour_1_bottom_extension.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444357_37acc712-dcc7-4af5-b2b3-2a46d8373219/wall_clock_07_weight_hook.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444353_ce3ecfc4-e045-4945-9aee-a49ebff5fc11/wall_clock_07_hour_hand_outline.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444358_2eedebbd-bce2-4464-803a-25428e5dd213/wall_clock_07_bob_nut.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444341_a1303e73-998b-4056-828d-8014c2d7d993/wall_clock_07_back_plate_textcolour.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444360_6aeaf75a-7f4b-4a56-b624-d89af0c47992/wall_clock_07_escapement_test_rig.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444359_3a1194e8-8315-4ef5-9b23-dc6c076b1bd1/wall_clock_07_second_hand.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444362_6f1459e5-af52-449d-9ec1-91583243db7a/wall_clock_07_minute_hand.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444361_dbeaf6e5-60e8-4fd2-96a3-a59d2dff06a0/wall_clock_07_motion_hour_holder.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444344_ee65a39e-dbe5-4bf4-b33b-a181a001c3ce/wall_clock_07_back_plate_platecolour.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444406_9417e0c6-8e8f-4604-b463-4d67df018a5a/wall_clock_07_big_weight_lid.stl",
+        "https://files.printables.com/media/prints/153792/stls/1444407_1f0454bd-d614-4da6-98c3-ca904a1b58d5/wall_clock_07_big_weight.stl",
+        "https://files.printables.com/media/prints/153792/stls/1445161_a36075ac-c8ca-487d-a002-8194f879d595/wall_clock_07b_cordwheel_cap.stl",
+        "https://files.printables.com/media/prints/153792/stls/1445160_cf11982d-b712-4e09-bdaa-644dee38efcc/wall_clock_07b_cordwheel_top_segment.stl",
+        "https://files.printables.com/media/prints/153792/stls/1445158_9f0042b8-50e7-43ef-84b0-fc150f2e9df2/wall_clock_07b_cordwheel_click.stl",
+        "https://files.printables.com/media/prints/153792/stls/1445159_69b98c48-7d0f-447f-bc86-12e52be9ad4d/wall_clock_07b_cordwheel_bottom_segment.stl",
+        "https://files.printables.com/media/prints/153792/stls/1446902_e2a74182-59be-4723-bdb1-78c64e167cb3/wall_clock_07c_bob_solid.stl"
+      ]
     }
   }
 ]

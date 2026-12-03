@@ -47,18 +47,23 @@ test('curated model cards retain categories, trusted photos and their source pla
   assert.deepEqual(filterRows([figure, animal, utility], 'Utilidad', 'printables', new Set()).map(item => item.id), ['utility']);
 });
 
-test('each bundled design has a valid download and multi-part projects keep the full package separate from the preview', async () => {
+test('the catalog keeps author references and uses complete downloads for multi-part projects', async () => {
   const entries = JSON.parse(await readFile(new URL('../public/catalog.json', import.meta.url)));
-  const cleaned = cleanCatalog(entries);
-  assert.ok(entries.length >= 20);
+  const cleaned = cleanCatalog(entries, { bundled: true });
+  assert.ok(entries.length >= 31);
   assert.equal(cleaned.length, entries.length);
   const iris = cleaned.find(item => item.id === 'iris');
   assert.equal(iris.download.method, 'archive');
   assert.notEqual(iris.download.url, iris.model);
-  assert.equal(cleaned.find(item => item.id === 'capybara-flexi').download.format, '3MF');
+  const references = cleaned.filter(item => !item.download);
+  assert.equal(filterRows(cleaned, 'Directas', '', new Set()).length, cleaned.length - references.length);
+  assert.deepEqual(references.map(item => item.id), entries.filter(item => item.reference).map(item => item.id));
+  assert.equal(cleaned.find(item => item.id === 'dummy-13').download.format, '3MF');
+  assert.equal(cleaned.find(item => item.id === 'dummy-13').download.files.length, 2);
+  assert.equal(cleaned.find(item => item.id === 'mini-octopus').download.method, 'file');
 });
 
-test('new entries need a recognized files page or an actual downloadable format', () => {
+test('new entries require a direct file or package', () => {
   const candidates = [
     { ...row, download: undefined },
     { ...row, download: { method: 'file', format: '3MF', url: file } },
@@ -68,5 +73,11 @@ test('new entries need a recognized files page or an actual downloadable format'
   ];
   assert.deepEqual(cleanCatalog(candidates), []);
   const download = { method: 'files', format: 'STL', url: 'https://www.printables.com/model/123-example/files' };
-  assert.equal(cleanCatalog([{ ...row, download }])[0].download.url, download.url);
+  assert.deepEqual(cleanCatalog([{ ...row, download }]), []);
+  const cdn = 'https://files.printables.com/media/prints/123/stls/sample.stl';
+  const bundle = { method: 'bundle', format: 'STL', files: [file, cdn] };
+  assert.deepEqual(cleanCatalog([{ ...row, download: bundle }])[0].download.files, bundle.files);
+  assert.deepEqual(cleanCatalog([{ ...row, download: { ...bundle, files: [file, file] } }]), []);
+  assert.deepEqual(cleanCatalog([{ ...row, download: { ...bundle, files: [file, 'https://evil.test/attack.stl'] } }]), []);
+  assert.deepEqual(cleanCatalog([{ ...row, download: undefined, reference: true }]), []);
 });
