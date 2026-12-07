@@ -9,8 +9,8 @@ export async function mountPreview(host,row,signal){
  const reader=response.body?.getReader();if(!reader)throw Error('Modelo no disponible');
  let bytes=0,blocks=[];try{for(;;){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>LIMIT){await reader.cancel();throw Error('Modelo demasiado grande')}blocks.push(value)}}finally{reader.releaseLock()}
  const data=new Uint8Array(bytes);let offset=0;for(const chunk of blocks){data.set(chunk,offset);offset+=chunk.length}if(signal.aborted)return ()=>{};
- let root,renderer,controls,observer,grid;
- const dispose=()=>{observer?.disconnect();controls?.dispose();renderer?.dispose();renderer?.domElement.remove();host.classList.remove('ready');root?.traverse(o=>{o.geometry?.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))m?.dispose()});grid?.geometry.dispose();grid?.material.dispose()};
+ let root,renderer,controls,observer,grid,disposed=false;
+ const dispose=()=>{if(disposed)return;disposed=true;observer?.disconnect();controls?.dispose();renderer?.dispose();renderer?.forceContextLoss();renderer?.domElement.remove();host.classList.remove('ready');root?.traverse(o=>{o.geometry?.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))m?.dispose()});grid?.geometry.dispose();grid?.material.dispose()};
  try{
   if(row.kind!=='STL')throw Error('Formato no disponible para vista previa');
   const geometry=new STLLoader().parse(data.buffer);if(!geometry?.attributes.position.count)throw Error('Sin malla');root=new Mesh(geometry,new MeshStandardMaterial({color:geometry.hasColors ? 0xffffff : 0xc8f489,vertexColors:Boolean(geometry.hasColors),metalness:.17,roughness:.43}));
